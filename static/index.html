@@ -55,6 +55,7 @@ mark { background: var(--hit); border-radius: 2px; }
 .chip.agent { background: var(--focus-tint); color: var(--focus); }
 .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-top: 8px; }
 .card .change { margin: 6px 0; font-family: var(--font-doc); }
+.card.outdated { border-style: dashed; background: var(--subtle); }
 .hit { cursor: pointer; padding: 6px; border-radius: var(--radius); }
 .hit:hover { background: var(--subtle); }
 #error { display: none; margin: 0 16px; padding: 8px 12px; border-radius: var(--radius);
@@ -119,8 +120,12 @@ details summary { cursor: pointer; }
       <div class="row"><button class="primary" id="ask">Suggest changes</button></div>
     </div>
     <div class="panel">
-      <h2 id="pending-title">Pending</h2>
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="pending-title">Pending</h2>
+        <label class="muted"><input type="checkbox" id="show-outdated" style="width: auto"> <span id="outdated-label">Show outdated</span></label>
+      </div>
       <div id="pending"></div>
+      <div id="outdated"></div>
     </div>
     <div class="panel">
       <details><summary id="history-title">History</summary><div id="history"></div></details>
@@ -130,7 +135,7 @@ details summary { cursor: pointer; }
 
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { docs: [], doc: null, etag: null, pending: [], hits: [], selection: null, choicesFor: null };
+const state = { docs: [], doc: null, etag: null, pending: [], outdated: [], hits: [], selection: null, choicesFor: null };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const cpLen = (s) => Array.from(s).length;  // the server counts Unicode code points, JS counts UTF-16 units
 const me = () => $('me').value.trim() || 'anonymous';
@@ -186,10 +191,11 @@ async function loadDocs() {
 }
 
 async function openDoc(id, keepHits = false) {
-  const [{ data: doc, etag }, { data: pending }, { data: history }] = await Promise.all([
-    api('GET', `/documents/${id}`), api('GET', `/documents/${id}/suggestions`), api('GET', `/documents/${id}/history`),
+  const [{ data: doc, etag }, { data: pending }, { data: outdated }, { data: history }] = await Promise.all([
+    api('GET', `/documents/${id}`), api('GET', `/documents/${id}/suggestions`),
+    api('GET', `/documents/${id}/suggestions?status=outdated`), api('GET', `/documents/${id}/history`),
   ]);
-  Object.assign(state, { doc, etag, pending, selection: null });
+  Object.assign(state, { doc, etag, pending, outdated, selection: null });
   if (!keepHits) state.hits = [];
   $('side').hidden = false;
   renderDoc(); renderPending(); renderHistory(history.versions); updateScope();
@@ -376,7 +382,23 @@ function renderPending() {
     await api('POST', `${base}/${b.dataset.reject}/reject`, { reviewer: me() });
     await openDoc(state.doc.id, true);
   })));
+  renderOutdated();
 }
+
+// Outdated: another accepted change rewrote the text a suggestion would have changed,
+// so the server closed it rather than apply it to text the author never saw.
+function renderOutdated() {
+  $('outdated-label').textContent = `Show outdated (${state.outdated.length})`;
+  $('outdated').innerHTML = !$('show-outdated').checked ? '' : state.outdated.map((s) => `
+    <div class="card outdated">
+      <span class="chip ${s.author_type === 'agent' ? 'agent' : ''}">${esc(s.author)}${s.author_type === 'agent' ? ' · AI' : ''}</span>
+      <span class="muted">outdated</span>
+      <div class="change"><del>${esc(s.spans[0].old_text)}</del> → <ins>${esc(s.replacement)}</ins></div>
+      <div class="muted">A later change edited this text, so it can no longer be applied.</div>
+    </div>`).join('') || '<div class="muted" style="margin-top: 8px">No outdated suggestions</div>';
+}
+
+$('show-outdated').onchange = renderOutdated;
 
 function renderHistory(versions) {
   $('history-title').textContent = `History (${versions.length} versions)`;
