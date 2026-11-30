@@ -1,5 +1,394 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Redline Lite</title></head>
-<body><h1>Redline Lite</h1><p>UI coming in step 5. API docs: <a href="/docs">/docs</a></p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redline Lite</title>
+<style>
+:root {
+  --bg: #f8f9fa; --subtle: #f1f3f4; --surface: #fff; --border: #e0e3e7; --border-strong: #c4c7cc;
+  --text: #202124; --muted: #5f6368; --primary: #202124; --focus: #1a73e8; --focus-tint: #e8f0fe;
+  --del: #b3261e; --del-tint: #fce8e6;      /* removed text: red, struck through */
+  --ins: #137333; --ins-tint: #e6f4ea;      /* added text: green, underlined */
+  --hit: #fde293;                           /* search matches */
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-doc: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font-ui); }
+header { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border); }
+header h1 { font-size: 18px; font-weight: 500; margin: 0; flex: 1; }
+header label { color: var(--muted); }
+main { display: grid; grid-template-columns: 220px minmax(0, 1fr) 320px; gap: 16px; padding: 16px;
+  height: calc(100vh - 52px); }
+aside, #doc { overflow-y: auto; }
+h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 8px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px; margin-bottom: 12px; }
+input, textarea, select { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--border-strong);
+  border-radius: var(--radius); background: var(--surface); color: var(--text); }
+input:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: -1px; }
+textarea { resize: vertical; }
+button { font: inherit; padding: 5px 12px; border-radius: var(--radius); cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+button:hover { background: var(--subtle); }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.primary:hover { background: #000; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.row > * { flex: 1; }
+.muted { color: var(--muted); font-size: 12px; }
+#docs { list-style: none; padding: 0; margin: 0; }
+#docs li { padding: 6px 8px; border-radius: var(--radius); cursor: pointer; }
+#docs li:hover { background: var(--subtle); }
+#docs li.active { background: var(--focus-tint); }
+#doc .panel { padding: 24px 32px; }
+#doc-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+#doc-title h2 { font-size: 16px; color: var(--text); margin: 0; }
+#doc-text { font: 16px/1.7 var(--font-doc); white-space: pre-wrap; word-wrap: break-word; }
+del { color: var(--del); background: var(--del-tint); text-decoration: line-through; border-radius: 3px; padding: 0 2px; }
+ins { color: var(--ins); background: var(--ins-tint); text-decoration: underline; border-radius: 3px; padding: 0 2px; }
+mark { background: var(--hit); border-radius: 2px; }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: var(--radius);
+  background: var(--subtle); color: var(--muted); }
+.chip.agent { background: var(--focus-tint); color: var(--focus); }
+.card { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-top: 8px; }
+.card .change { margin: 6px 0; font-family: var(--font-doc); }
+.hit { cursor: pointer; padding: 6px; border-radius: var(--radius); }
+.hit:hover { background: var(--subtle); }
+#error { display: none; margin: 0 16px; padding: 8px 12px; border-radius: var(--radius);
+  background: var(--del-tint); color: var(--del); border: 1px solid #f4c7c3; }
+#error button { margin-left: 8px; }
+#error.info { background: var(--subtle); color: var(--text); border-color: var(--border); }
+#choices button { display: block; width: 100%; text-align: left; margin-top: 6px; font-family: var(--font-doc); }
+details summary { cursor: pointer; }
+.empty { color: var(--muted); padding: 48px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Redline Lite</h1>
+  <label for="me">You are</label>
+  <input id="me" style="width: 140px" placeholder="your name">
+</header>
+<div id="error"></div>
+<main>
+  <aside>
+    <div class="panel">
+      <h2>Documents</h2>
+      <ul id="docs"></ul>
+      <details style="margin-top: 8px">
+        <summary>+ New document</summary>
+        <input id="new-title" placeholder="Title (optional)" style="margin-top: 8px">
+        <textarea id="new-text" rows="6" placeholder="Paste contract text" style="margin-top: 8px"></textarea>
+        <div class="row"><button class="primary" id="create">Create</button></div>
+      </details>
+    </div>
+  </aside>
+
+  <section id="doc"><div class="panel empty">Select a document, or create one.</div></section>
+
+  <aside id="side" hidden>
+    <div class="panel">
+      <h2>Search</h2>
+      <form id="search-form"><input id="q" placeholder="Words or a phrase"></form>
+      <div class="row muted">
+        <label><input type="radio" name="scope" value="doc" checked style="width: auto"> This document</label>
+        <label><input type="radio" name="scope" value="all" style="width: auto"> All</label>
+      </div>
+      <div id="hits"></div>
+    </div>
+    <div class="panel">
+      <h2>Suggest a change</h2>
+      <input id="find" placeholder="Find exact text">
+      <div class="row">
+        <input id="occurrence" placeholder="Occurrence (1, 2… or all)">
+      </div>
+      <input id="replace" placeholder="Replace with" style="margin-top: 8px">
+      <div id="choices"></div>
+      <div class="row">
+        <button class="primary" id="suggest">Suggest</button>
+        <button id="apply" title="Suggest and accept your own change in one step">Apply now</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Ask AI</h2>
+      <textarea id="instruction" rows="3" placeholder="We're the Customer. Tighten the payment terms."></textarea>
+      <div class="row muted"><span id="scope">Scope: whole document</span></div>
+      <div class="row"><button class="primary" id="ask">Suggest changes</button></div>
+    </div>
+    <div class="panel">
+      <h2 id="pending-title">Pending</h2>
+      <div id="pending"></div>
+    </div>
+    <div class="panel">
+      <details><summary id="history-title">History</summary><div id="history"></div></details>
+    </div>
+  </aside>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { docs: [], doc: null, etag: null, pending: [], hits: [], selection: null, choicesFor: null };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const cpLen = (s) => Array.from(s).length;  // the server counts Unicode code points, JS counts UTF-16 units
+const me = () => $('me').value.trim() || 'anonymous';
+const titleOf = (id) => state.docs.find((d) => d.id === id)?.title ?? id;  // search hits carry ids only
+
+$('me').value = localStorage.getItem('me') || '';
+$('me').onchange = () => localStorage.setItem('me', $('me').value.trim());
+
+// ---------- API ----------
+
+async function api(method, path, body, ifMatch) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (ifMatch) headers['If-Match'] = ifMatch;
+  const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { status: res.status, data });
+  return { data, etag: res.headers.get('ETag') };
+}
+
+function showError(err) {
+  const box = $('error');
+  if (!err) { box.style.display = 'none'; return; }
+  box.className = '';
+  box.innerHTML = `${esc(err.message)} <span class="muted">(${err.status} ${err.data?.error_code || ''})</span>`;
+  if (err.status === 412) {
+    const reload = document.createElement('button');
+    reload.textContent = 'Reload document';
+    reload.onclick = () => run(() => openDoc(state.doc.id));
+    box.append(reload);
+  }
+  box.style.display = 'block';
+}
+
+function notify(message) {  // information, not an error
+  Object.assign($('error'), { className: 'info', textContent: message }).style.display = 'block';
+}
+
+async function run(action) {  // every user action: clear the banner, show any error
+  showError(null);
+  try { await action(); } catch (err) { showError(err); }
+}
+
+// ---------- Documents ----------
+
+async function loadDocs() {
+  const { data } = await api('GET', '/documents');
+  state.docs = data;
+  $('docs').innerHTML = data.map((d) =>
+    `<li data-id="${d.id}" class="${d.id === state.doc?.id ? 'active' : ''}">${esc(d.title)}
+       <div class="muted">v${d.version} · ${d.length.toLocaleString()} chars</div></li>`).join('')
+    || '<li class="muted">No documents yet</li>';
+  $('docs').querySelectorAll('li[data-id]').forEach((li) => (li.onclick = () => run(() => openDoc(li.dataset.id))));
+}
+
+async function openDoc(id, keepHits = false) {
+  const [{ data: doc, etag }, { data: pending }, { data: history }] = await Promise.all([
+    api('GET', `/documents/${id}`), api('GET', `/documents/${id}/suggestions`), api('GET', `/documents/${id}/history`),
+  ]);
+  Object.assign(state, { doc, etag, pending, selection: null });
+  if (!keepHits) state.hits = [];
+  $('side').hidden = false;
+  renderDoc(); renderPending(); renderHistory(history.versions); updateScope();
+  await loadDocs();
+}
+
+$('create').onclick = () => run(async () => {
+  const text = $('new-text').value;
+  if (!text.trim()) throw Object.assign(new Error('Paste some text'), { status: 400 });
+  const { data } = await api('POST', '/documents', { text, title: $('new-title').value || null, author: me() });
+  $('new-title').value = $('new-text').value = '';
+  $('create').closest('details').open = false;
+  await openDoc(data.id);
+});
+
+// ---------- Rendering the document with redlines and search hits ----------
+
+function renderDoc() {
+  const { doc } = state;
+  const chars = Array.from(doc.text);  // index by code point, like the server
+  const slice = (a, b) => chars.slice(a, b).join('');
+
+  // Pending suggestions become redlines; skip any that overlap one already drawn.
+  const spans = state.pending.flatMap((s) => s.spans.map((sp) => ({ ...sp, s })))
+    .sort((a, b) => a.start - b.start || a.end - b.end);
+  const marks = [];
+  for (const sp of spans) if (!marks.length || sp.start >= marks[marks.length - 1].end) marks.push(sp);
+  // Hits are positions in one version; after an edit they no longer line up.
+  const hits = state.hits.filter((h) => h.document_id === doc.id && h.version === doc.version);
+
+  let html = '', pos = 0;
+  const plain = (a, b) => {  // original text, tagged with its offset so selections map back
+    let out = '', p = a;
+    for (const h of hits) {
+      if (h.end <= p || h.start >= b) continue;
+      if (h.start > p) out += `<span data-o="${p}">${esc(slice(p, h.start))}</span>`;
+      const e = Math.min(h.end, b);
+      out += `<mark><span data-o="${Math.max(h.start, p)}">${esc(slice(Math.max(h.start, p), e))}</span></mark>`;
+      p = e;
+    }
+    return out + (p < b ? `<span data-o="${p}">${esc(slice(p, b))}</span>` : '');
+  };
+  for (const m of marks) {
+    html += plain(pos, m.start);
+    const who = m.s.author_type === 'agent' ? `${m.s.author} (AI)` : m.s.author;
+    html += `<span title="${esc(who)}: ${esc(m.s.note || '')}">`
+      + (m.end > m.start ? `<del>${esc(slice(m.start, m.end))}</del>` : '')
+      + (m.s.replacement ? `<ins>${esc(m.s.replacement)}</ins>` : '') + '</span>';
+    pos = m.end;
+  }
+  html += plain(pos, chars.length);
+
+  $('doc').innerHTML = `<div class="panel">
+    <div id="doc-title"><h2>${esc(doc.title)}</h2>
+      <span class="muted">v${doc.version} · ${state.pending.length} pending</span></div>
+    <div id="doc-text">${html}</div></div>`;
+  $('doc-text').onmouseup = captureSelection;
+}
+
+// ---------- Selection → AI scope (code-point offsets) ----------
+
+function offsetOf(node, offset) {
+  const span = (node.nodeType === 3 ? node.parentElement : node)?.closest('span[data-o]');
+  if (!span || !$('doc-text').contains(span)) return null;
+  return Number(span.dataset.o) + cpLen(span.textContent.slice(0, offset));
+}
+
+function captureSelection() {
+  const sel = window.getSelection();
+  state.selection = null;
+  if (sel && !sel.isCollapsed) {
+    const a = offsetOf(sel.anchorNode, sel.anchorOffset), b = offsetOf(sel.focusNode, sel.focusOffset);
+    if (a !== null && b !== null && a !== b) state.selection = { start: Math.min(a, b), end: Math.max(a, b) };
+  }
+  updateScope();
+}
+
+function updateScope() {
+  const s = state.selection;
+  $('scope').innerHTML = s
+    ? `Scope: selection (${s.end - s.start} chars) <button id="clear-sel">Clear</button>`
+    : 'Scope: whole document — select text to narrow it';
+  if (s) $('clear-sel').onclick = () => { state.selection = null; updateScope(); };
+}
+
+// ---------- Search ----------
+
+$('search-form').onsubmit = (e) => { e.preventDefault(); run(search); };
+
+async function search() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  const all = document.querySelector('input[name=scope]:checked').value === 'all';
+  const path = all ? `/documents/search?q=${encodeURIComponent(q)}&limit=50`
+    : `/documents/${state.doc.id}/search?q=${encodeURIComponent(q)}&limit=50`;
+  const { data } = await api('GET', path);
+  state.hits = data.hits;
+  $('hits').innerHTML = `<div class="muted" style="margin-top: 8px">${data.total} match${data.total === 1 ? '' : 'es'}</div>`
+    + data.hits.map((h, i) => {
+      const a = h.start - h.snippet_start, b = a + (h.end - h.start), c = Array.from(h.snippet);
+      return `<div class="hit" data-i="${i}">${all ? `<span class="chip">${esc(titleOf(h.document_id))}</span> ` : ''}`
+        + `${esc(c.slice(0, a).join(''))}<mark>${esc(c.slice(a, b).join(''))}</mark>${esc(c.slice(b).join(''))}</div>`;
+    }).join('');
+  $('hits').querySelectorAll('.hit').forEach((el) => (el.onclick = () => run(() => useHit(state.hits[el.dataset.i]))));
+  renderDoc();
+}
+
+async function useHit(hit) {  // search → edit: a hit is a ready-made change target
+  if (hit.document_id !== state.doc.id) await openDoc(hit.document_id, true);
+  $('find').value = hit.matched_text;
+  $('occurrence').value = hit.occurrence ?? '';
+  $('replace').focus();
+  clearChoices();
+}
+
+// ---------- Suggest / apply a change ----------
+
+function changeFromForm(context) {
+  const text = $('find').value, occ = $('occurrence').value.trim();
+  if (!text) throw Object.assign(new Error('Enter the exact text to change'), { status: 400 });
+  const target = { text };
+  if (context) target.context = context;
+  else if (occ) target.occurrence = occ === 'all' ? 'all' : Number(occ);
+  return { target, replacement: $('replace').value };
+}
+
+function clearChoices() { $('choices').innerHTML = ''; }
+
+async function submitChange(mode, context) {
+  const body = { author: me(), changes: [changeFromForm(context)] };
+  try {
+    if (mode === 'apply') await api('PATCH', `/documents/${state.doc.id}`, body, state.etag);
+    else await api('POST', `/documents/${state.doc.id}/suggestions`, body, state.etag);
+  } catch (err) {
+    if (err.data?.error_code !== 'AMBIGUOUS_MATCH') throw err;
+    // The API says which matches it found; let the user pick one and resend it as context.
+    $('choices').innerHTML = '<div class="muted" style="margin-top: 8px">That text appears more than once. Which one?</div>'
+      + err.data.details.matches.map((m, i) => `<button data-i="${i}">…${esc(m.context)}…</button>`).join('');
+    $('choices').querySelectorAll('button').forEach((b) => (b.onclick = () =>
+      run(() => submitChange(mode, err.data.details.matches[b.dataset.i].context))));
+    return;
+  }
+  clearChoices();
+  $('find').value = $('occurrence').value = $('replace').value = '';
+  await openDoc(state.doc.id, true);
+}
+
+$('suggest').onclick = () => run(() => submitChange('suggest'));
+$('apply').onclick = () => run(() => submitChange('apply'));
+
+// ---------- AI ----------
+
+$('ask').onclick = () => run(async () => {
+  const instruction = $('instruction').value.trim();
+  if (!instruction) throw Object.assign(new Error('Tell the AI what to change'), { status: 400 });
+  $('ask').disabled = true; $('ask').textContent = 'Thinking…';
+  try {
+    const body = { instruction, ...(state.selection ? { selection: state.selection } : {}) };
+    const { data } = await api('POST', `/documents/${state.doc.id}/suggestions/ai`, body, state.etag);
+    if (!data.suggestions.length) notify('The AI found nothing to change.');
+    else await openDoc(state.doc.id, true);
+  } finally { $('ask').disabled = false; $('ask').textContent = 'Suggest changes'; }
+});
+
+// ---------- Pending suggestions and history ----------
+
+function renderPending() {
+  $('pending-title').textContent = `Pending (${state.pending.length})`;
+  $('pending').innerHTML = state.pending.map((s) => `
+    <div class="card">
+      <span class="chip ${s.author_type === 'agent' ? 'agent' : ''}">${esc(s.author)}${s.author_type === 'agent' ? ' · AI' : ''}</span>
+      ${s.spans.length > 1 ? `<span class="muted">${s.spans.length} places</span>` : ''}
+      <div class="change"><del>${esc(s.spans[0].old_text)}</del> → <ins>${esc(s.replacement)}</ins></div>
+      ${s.note ? `<div class="muted">${esc(s.note)}</div>` : ''}
+      <div class="row"><button class="primary" data-accept="${s.id}">Accept</button>
+        <button data-reject="${s.id}">Reject</button></div>
+    </div>`).join('') || '<div class="muted">Nothing pending</div>';
+  const base = `/documents/${state.doc.id}/suggestions`;
+  $('pending').querySelectorAll('[data-accept]').forEach((b) => (b.onclick = () => run(async () => {
+    await api('POST', `${base}/${b.dataset.accept}/accept`, { reviewer: me() }, state.etag);
+    await openDoc(state.doc.id, true);
+  })));
+  $('pending').querySelectorAll('[data-reject]').forEach((b) => (b.onclick = () => run(async () => {
+    await api('POST', `${base}/${b.dataset.reject}/reject`, { reviewer: me() });
+    await openDoc(state.doc.id, true);
+  })));
+}
+
+function renderHistory(versions) {
+  $('history-title').textContent = `History (${versions.length} versions)`;
+  $('history').innerHTML = versions.slice().reverse().map((v) => `
+    <div class="card"><b>v${v.version}</b> <span class="muted">${new Date(v.created_at).toLocaleString()}</span>
+      <div class="muted">${v.changes.length ? `by ${esc(v.author || '?')}${v.author_type === 'agent' ? ' (AI)' : ''}, accepted by ${esc(v.accepted_by || '?')}` : `created by ${esc(v.author || '?')}`}</div>
+      ${v.changes.slice(0, 5).map((c) => `<div class="change"><del>${esc(c.old_text)}</del> → <ins>${esc(c.new_text)}</ins></div>`).join('')}
+      ${v.changes.length > 5 ? `<div class="muted">and ${v.changes.length - 5} more</div>` : ''}
+    </div>`).join('');
+}
+
+run(loadDocs);
+</script>
+</body>
 </html>
