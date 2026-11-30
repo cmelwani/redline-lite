@@ -19,7 +19,20 @@ Stack: Python 3.12, FastAPI, Pydantic, pytest. Storage is in memory.
 
 ## Quick start
 
-From the `redline-lite` repository: 
+### Prerequisites
+
+- **Python 3.12.** Check with `python3.12 --version`. If it's missing:
+  - macOS: `brew install python@3.12` (needs [Homebrew](https://brew.sh))
+  - Ubuntu/Debian: `sudo apt install python3.12 python3.12-venv`
+  - Windows: install from [python.org](https://www.python.org/downloads/), then use
+    `py -3.12` in place of `python3.12` and `.venv\Scripts\activate` to activate
+- **curl**, for `seed.sh` and `requests.sh` (preinstalled on macOS and most Linux).
+- **An Anthropic API key**, only for the AI suggestions endpoint. Everything else,
+  including the tests, runs without one.
+
+### Run it
+
+From the `redline-lite` repository:
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
