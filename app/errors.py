@@ -100,3 +100,27 @@ class SuggestionNotPendingError(ApiError):
 
     status_code = 409
     error_code = "SUGGESTION_NOT_PENDING"
+
+
+# ---------- AI suggestions ----------
+
+
+class DocumentTooLargeForAiError(ApiError):
+    """Too much text to send to the model at once; select a passage instead."""
+
+    status_code = 422
+    error_code = "DOCUMENT_TOO_LARGE_FOR_AI"
+
+
+class AiSuggestionFailedError(ApiError):
+    """The model answered, but not with changes we can use (details.cause says why)."""
+
+    status_code = 502
+    error_code = "AI_SUGGESTION_FAILED"
+
+
+class AiUnavailableError(ApiError):
+    """The AI isn't set up here (no SDK or no credentials)."""
+
+    status_code = 503
+    error_code = "AI_UNAVAILABLE"

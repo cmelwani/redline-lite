@@ -115,6 +115,16 @@ class ChangesRequest(RequestModel):
     note: str | None = Field(default=None, max_length=2000)
 
 
+class SelectionIn(RequestModel):
+    start: StrictInt = Field(ge=0)
+    end: StrictInt = Field(ge=0)
+
+
+class AiSuggestRequest(RequestModel):
+    instruction: str = Field(min_length=1, max_length=2000)
+    selection: SelectionIn | None = None  # limit the AI to this range of the text
+
+
 class ResolveSuggestionRequest(RequestModel):
     reviewer: str = Field(min_length=1, max_length=200)
 

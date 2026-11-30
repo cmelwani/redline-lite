@@ -7,6 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.ai import router as ai_router
 from app.api.documents import router as documents_router
 from app.api.search import router as search_router
 from app.api.suggestions import router as suggestions_router
@@ -21,6 +22,7 @@ app = FastAPI(title="Redline Lite", version="0.1.0")
 app.include_router(search_router)
 app.include_router(documents_router)
 app.include_router(suggestions_router)
+app.include_router(ai_router)
 
 # ---------- Errors: every response uses ApiError's shape ----------
 

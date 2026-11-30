@@ -12,6 +12,7 @@ in under the lock, so a reader never sees a half-applied change.
 
 import itertools
 import threading
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Literal
@@ -196,16 +197,25 @@ class DocumentStore:
         author: str,
         author_type: AuthorType = "human",
         note: str | None = None,
+        notes: Sequence[str | None] | None = None,
     ) -> tuple[list[Suggestion], str]:
         """Record each change as a pending suggestion. The document is untouched.
 
-        Returns the suggestions and a preview: the text as it would read with
-        just these suggestions applied.
+        `note` applies to every suggestion; `notes` gives one per change instead
+        (e.g. the AI's rationale for each). Returns the suggestions and a
+        preview: the text as it would read with just these suggestions applied.
         """
         with self._lock:
             doc = self._find(doc_id)
             self._check_version(doc, expected_version)
-            return self._suggest_locked(doc, changes, author, author_type, note)
+            return self._suggest_locked(doc, changes, author, author_type, note, notes)
+
+    def get_at(self, doc_id: str, expected_version: int) -> Document:
+        """The document, if it is still at `expected_version` (else VERSION_CONFLICT)."""
+        with self._lock:
+            doc = self._find(doc_id)
+            self._check_version(doc, expected_version)
+            return doc
 
     def suggestions(self, doc_id: str, status: SuggestionStatus | None = None) -> list[Suggestion]:
         """A document's suggestions (all statuses if status is None), in creation order."""
@@ -279,6 +289,7 @@ class DocumentStore:
         author: str,
         author_type: AuthorType,
         note: str | None,
+        notes: Sequence[str | None] | None = None,
     ) -> tuple[list[Suggestion], str]:
         """Resolve changes to exact spans and save them as pending suggestions.
 
@@ -313,7 +324,7 @@ class DocumentStore:
                     replacement=replacement,
                     author=author,
                     author_type=author_type,
-                    note=note,
+                    note=notes[index] if notes is not None else note,
                     base_version=doc.version,
                     created_at=now,
                 )
