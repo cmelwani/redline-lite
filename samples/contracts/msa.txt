@@ -1,0 +1,170 @@
+MASTER SERVICES AGREEMENT
+
+This Master Services Agreement (this "Agreement") is entered into as of March 3, 2026 (the "Effective Date") by and between Halvorsen Analytics, Inc., a Delaware corporation with its principal place of business at 1200 Larkspur Avenue, Suite 400, Wilmington, Delaware 19801 ("Provider"), and Brightwater Logistics LLC, a Delaware limited liability company with its principal place of business at 77 Millbrook Road, Building C, Dover, Delaware 19901 ("Customer"). Provider and Customer are each a "Party" and together the "Parties".
+
+In consideration of the mutual promises below, the Parties agree as follows.
+
+1. DEFINITIONS
+
+1.1 "Affiliate" means any entity that directly or indirectly controls, is controlled by, or is under common control with a Party, where "control" means ownership of more than fifty percent (50%) of the voting interests of the entity.
+
+1.2 "Confidential Information" has the meaning given in Section 7.1.
+
+1.3 "Customer Materials" means all data, documents, specifications, logos and other materials that Customer or its Affiliates provide to Provider in connection with this Agreement.
+
+1.4 "Deliverables" means the reports, dashboards, software configurations, documentation and other work product that Provider is required to deliver to Customer under a Statement of Work.
+
+1.5 "Fees" means the amounts payable by Customer for the Services as set out in the applicable Statement of Work.
+
+1.6 "Provider Tools" means the software, templates, methodologies, libraries, know-how and other materials that Provider owns or licenses independently of this Agreement and uses in performing the Services, together with all modifications and improvements to them.
+
+1.7 "Services" means the professional services described in a Statement of Work, including the creation and delivery of Deliverables.
+
+1.8 "Statement of Work" or "SOW" means a document that references this Agreement, describes Services to be performed, and is signed by authorized representatives of both Parties.
+
+2. SERVICES
+
+2.1 Statements of Work. Provider shall perform the Services described in each Statement of Work in accordance with this Agreement. Each Statement of Work forms part of this Agreement. If a Statement of Work conflicts with this Agreement, this Agreement controls unless the Statement of Work expressly identifies the Section of this Agreement it overrides.
+
+2.2 Change Orders. Either Party may request a change to the scope of a Statement of Work. No change is binding unless it is set out in a written change order signed by both Parties that states any adjustment to the Fees and timeline.
+
+2.3 Customer Responsibilities. Customer shall provide Provider with timely access to the Customer Materials, systems, premises and personnel reasonably required for the Services. Provider is not liable for any delay or failure to perform to the extent caused by Customer's failure to meet these responsibilities, and any resulting additional effort will be charged at Provider's then-current rates.
+
+3. FEES AND PAYMENT
+
+3.1 Fees. Customer shall pay the Fees set out in each Statement of Work. Unless a Statement of Work states otherwise, Services are charged on a time-and-materials basis at the rates in Schedule A.
+
+3.2 Invoicing. Provider will invoice Customer monthly in arrears unless a Statement of Work provides for milestone invoicing. Each invoice will identify the Statement of Work to which it relates.
+
+3.3 Payment Terms. Customer shall pay each invoice in full within thirty (30) days after the date of the invoice. All payments must be made in United States dollars by wire transfer to the account designated by Provider.
+
+3.4 Late Payment. Any amount not paid when due accrues interest at the rate of one and one-half percent (1.5%) per month, or the highest rate permitted by law if lower, from the due date until paid. If any undisputed amount remains unpaid fifteen (15) days after the due date, Provider may suspend the Services on written notice until the amount is paid in full.
+
+3.5 Disputed Invoices. If Customer disputes any part of an invoice in good faith, it shall notify Provider in writing before the payment due date, describing the dispute in reasonable detail, and shall pay the undisputed portion on time. The Parties shall work together in good faith to resolve the dispute within thirty (30) days.
+
+3.6 Expenses. Customer shall reimburse Provider for reasonable, documented travel and out-of-pocket expenses incurred in performing the Services, provided that any single expense above five hundred dollars ($500) has been approved in advance by Customer.
+
+3.7 Taxes. The Fees exclude all sales, use, value added and similar taxes. Customer is responsible for all such taxes other than taxes on Provider's net income.
+
+3.8 Rate Adjustments. Provider may adjust the rates in Schedule A once in each calendar year by giving Customer at least sixty (60) days' written notice.
+
+4. TERM AND TERMINATION
+
+4.1 Term. This Agreement begins on the Effective Date and continues for an initial term of three (3) years (the "Initial Term"). After the Initial Term, this Agreement renews automatically for successive renewal terms of one (1) year each (each a "Renewal Term") unless either Party gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.
+
+4.2 Termination for Convenience. Customer may terminate this Agreement or any Statement of Work for convenience on 30 days' prior written notice to Provider. Provider may terminate this Agreement for convenience on ninety (90) days' prior written notice, provided that any Statement of Work then in progress continues until completed unless Customer agrees otherwise.
+
+4.3 Termination for Cause. Either Party may terminate this Agreement or any Statement of Work by written notice if the other Party materially breaches this Agreement and fails to cure the breach within thirty (30) days after receiving written notice describing it.
+
+4.4 Insolvency. Either Party may terminate this Agreement immediately by written notice if the other Party becomes insolvent, makes a general assignment for the benefit of creditors, has a receiver appointed over any of its assets, or becomes the subject of any bankruptcy proceeding that is not dismissed within sixty (60) days.
+
+4.5 Effect of Termination. On termination of this Agreement or a Statement of Work for any reason: (a) Customer shall pay Provider for all Services performed and expenses incurred up to the effective date of termination; (b) if Customer terminates for convenience, Customer shall also pay any non-cancellable commitments Provider has made to third parties for the terminated Services; (c) Provider shall deliver to Customer all completed Deliverables and any work in progress that Customer has paid for; and (d) each Party shall return or destroy the other Party's Confidential Information in accordance with Section 7.4.
+
+4.6 Survival. Sections 3, 4.5, 6, 7, 9, 10, 11 and 14 survive any termination or expiration of this Agreement.
+
+5. ACCEPTANCE
+
+5.1 Acceptance Testing. Unless a Statement of Work provides otherwise, Customer shall review each Deliverable within ten (10) business days after delivery and either accept it or give Provider written notice describing in reasonable detail how it fails to conform to the applicable Statement of Work.
+
+5.2 Correction. Provider shall correct any non-conformity notified under Section 5.1 and redeliver the Deliverable, after which the acceptance process in Section 5.1 applies again.
+
+5.3 Deemed Acceptance. A Deliverable is deemed accepted if Customer does not give a notice of non-conformity within the review period, or if Customer uses the Deliverable in production.
+
+6. INTELLECTUAL PROPERTY
+
+6.1 Customer Materials. Customer retains all rights in the Customer Materials. Customer grants Provider a non-exclusive, royalty-free license to use the Customer Materials solely to perform the Services.
+
+6.2 Deliverables. Subject to Customer's payment of all Fees due for a Deliverable, Provider assigns to Customer all right, title and interest in that Deliverable, excluding any Provider Tools incorporated in it.
+
+6.3 Provider Tools. Provider retains all rights in the Provider Tools. To the extent any Provider Tools are incorporated in a Deliverable, Provider grants Customer a non-exclusive, perpetual, non-transferable license to use those Provider Tools solely as part of that Deliverable for Customer's internal business purposes.
+
+7. CONFIDENTIALITY
+
+7.1 Definition. "Confidential Information" means all non-public information disclosed by or on behalf of one Party (the "Discloser") to the other Party (the "Recipient") in connection with this Agreement, whether in writing, orally or by inspection, that is marked as confidential or that a reasonable person would understand to be confidential given its nature and the circumstances of disclosure. The terms of this Agreement and each Statement of Work are Confidential Information of both Parties.
+
+7.2 Exclusions. Confidential Information does not include information that the Recipient can show: (a) is or becomes publicly available through no fault of the Recipient; (b) was lawfully known to the Recipient before disclosure without restriction; (c) is lawfully received from a third party without a duty of confidentiality; or (d) is independently developed by the Recipient without use of the Discloser's Confidential Information.
+
+7.3 Obligations. The Recipient shall use the Discloser's Confidential Information only to perform its obligations or exercise its rights under this Agreement, shall protect it with at least the same degree of care it uses for its own information of a similar nature and in no event less than reasonable care, and shall disclose it only to its and its Affiliates' employees, contractors and professional advisers who need to know it and are bound by confidentiality obligations at least as protective as this Section 7.
+
+7.4 Return or Destruction. On the Discloser's written request, or on termination of this Agreement, the Recipient shall promptly return or destroy the Discloser's Confidential Information, except that the Recipient may keep copies in automatic backup systems or as required by law, subject to continuing confidentiality.
+
+7.5 Compelled Disclosure. The Recipient may disclose Confidential Information to the extent required by law or court order, provided that it gives the Discloser prompt notice, where legally permitted, and reasonable assistance to seek a protective order.
+
+7.6 Duration. The obligations in this Section 7 continue for three (3) years after termination of this Agreement, except for trade secrets, which remain protected for as long as they qualify as trade secrets under applicable law.
+
+8. WARRANTIES
+
+8.1 Mutual Warranties. Each Party warrants that it is duly organized and in good standing, that it has full power and authority to enter into this Agreement, and that its performance of this Agreement will not breach any agreement to which it is a party.
+
+8.2 Services Warranty. Provider warrants that the Services will be performed in a professional and workmanlike manner consistent with generally accepted industry standards. Customer's sole remedy for breach of this warranty is for Provider to re-perform the non-conforming Services, provided that Customer notifies Provider of the breach within thirty (30) days after the Services were performed. If Provider cannot re-perform the Services so that they conform, Customer may terminate the affected Statement of Work and receive a refund of the Fees paid for the non-conforming Services.
+
+8.3 Disclaimer. EXCEPT AS EXPRESSLY SET OUT IN THIS SECTION 8, PROVIDER MAKES NO WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, AND SPECIFICALLY DISCLAIMS ALL IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. PROVIDER DOES NOT WARRANT THAT THE DELIVERABLES WILL BE ERROR-FREE OR WILL MEET CUSTOMER'S BUSINESS OBJECTIVES.
+
+9. LIMITATION OF LIABILITY
+
+9.1 Exclusion of Indirect Damages. IN NO EVENT WILL EITHER PARTY BE LIABLE TO THE OTHER FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA OR GOODWILL, ARISING OUT OF OR RELATING TO THIS AGREEMENT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+9.2 Cap. EACH PARTY'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT WILL NOT EXCEED THE FEES PAID OR PAYABLE BY CUSTOMER UNDER THIS AGREEMENT IN THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM.
+
+9.3 Exceptions. The limitations in Sections 9.1 and 9.2 do not apply to: (a) Customer's obligation to pay the Fees; (b) a Party's indemnification obligations under Section 10; or (c) liability that cannot be limited under applicable law.
+
+10. INDEMNIFICATION
+
+10.1 By Provider. Provider shall defend Customer against any claim brought by a third party alleging that a Deliverable, as delivered by Provider, infringes that third party's United States patent, copyright or trademark, and shall pay any damages finally awarded or agreed in settlement. Provider has no obligation for any claim to the extent it arises from Customer Materials, from modifications not made by Provider, or from the combination of a Deliverable with items not supplied by Provider.
+
+10.2 By Customer. Customer shall defend, indemnify and hold harmless Provider and its Affiliates, officers, employees and subcontractors from and against any and all claims, losses, damages, liabilities, costs and expenses, including reasonable attorneys' fees, arising out of or relating to the Customer Materials, Customer's use of the Services or Deliverables, or any breach of this Agreement by Customer.
+
+10.3 Procedure. The indemnified Party shall give the indemnifying Party prompt written notice of the claim, allow the indemnifying Party sole control of the defense and settlement, and provide reasonable cooperation at the indemnifying Party's expense. The indemnifying Party may not settle any claim in a way that imposes an obligation on the indemnified Party without its prior written consent.
+
+11. INSURANCE
+
+11.1 Coverage. During the term of this Agreement and for one (1) year afterwards, Provider shall maintain, with insurers rated A- or better: (a) commercial general liability insurance of at least one million dollars ($1,000,000) per occurrence; (b) professional liability (errors and omissions) insurance of at least two million dollars ($2,000,000) per claim; (c) cyber liability insurance of at least two million dollars ($2,000,000) per claim; and (d) workers' compensation insurance as required by law.
+
+11.2 Certificates. Provider shall provide certificates of insurance to Customer on request.
+
+12. FORCE MAJEURE
+
+Neither Party is liable for any failure or delay in performing its obligations, other than payment obligations, to the extent caused by events beyond its reasonable control, including natural disasters, epidemics, war, terrorism, civil unrest, labor disputes not involving the affected Party's own workforce, government action, or failures of public utilities or telecommunications networks (a "Force Majeure Event"). The affected Party shall notify the other Party promptly and use reasonable efforts to resume performance. If a Force Majeure Event continues for more than thirty (30) days, either Party may terminate the affected Statement of Work by written notice.
+
+13. NON-SOLICITATION
+
+During the term of each Statement of Work and for twelve (12) months afterwards, Customer shall not directly or indirectly solicit for employment any employee of Provider who performed Services under that Statement of Work. General advertisements not targeted at Provider's personnel do not breach this Section 13.
+
+14. GENERAL
+
+14.1 Governing Law. This Agreement is governed by the laws of the State of Delaware, without regard to its conflict of laws rules. The Parties submit to the exclusive jurisdiction of the state and federal courts located in New Castle County, Delaware for any dispute arising out of or relating to this Agreement.
+
+14.2 Notices. All notices under this Agreement must be in writing and are effective when delivered by hand, one (1) business day after dispatch by recognized overnight courier, or when sent by email with confirmation of transmission, to the addresses set out above or any other address a Party designates by notice. Notices to Provider must be copied to legal@halvorsen-analytics.example. Notices to Customer must be copied to contracts@brightwater-logistics.example.
+
+14.3 Assignment. Neither Party may assign this Agreement without the prior written consent of the other Party, except that Provider may assign this Agreement without consent to an Affiliate or to a successor in connection with a merger, acquisition or sale of all or substantially all of its assets. Any attempted assignment in breach of this Section 14.3 is void.
+
+14.4 Entire Agreement. This Agreement, including its Schedules and all Statements of Work, is the entire agreement between the Parties about its subject matter and supersedes all prior and contemporaneous proposals, understandings and agreements, whether written or oral. Any pre-printed terms on a purchase order or similar document issued by Customer have no effect.
+
+14.5 Amendment. This Agreement may be amended only by a written document signed by authorized representatives of both Parties.
+
+14.6 Counterparts. This Agreement may be signed in counterparts, including by electronic signature, each of which is an original and all of which together are one instrument.
+
+SCHEDULE A - RATE CARD
+
+Role                          Hourly Rate (USD)
+Engagement Director           $310
+Senior Data Engineer          $245
+Data Engineer                 $195
+Analytics Consultant          $180
+Project Coordinator           $120
+
+IN WITNESS WHEREOF, the Parties have signed this Agreement as of the Effective Date.
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Imogen Talbot-Reyes
+Title: Chief Executive Officer
+Date: ____________________________
+
+BRIGHTWATER LOGISTICS LLC
+
+By: ______________________________
+Name: Desmond Okafor-Lind
+Title: Vice President, Operations
+Date: ____________________________

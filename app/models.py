@@ -17,6 +17,7 @@ from app.core.changes import (
     RangeTarget,
     TextTarget,
 )
+from app.core.search import SearchHit, SearchPage
 from app.store import AuthorType, Document, HistoryEntry, Suggestion, SuggestionStatus
 
 
@@ -192,3 +193,39 @@ class HistoryEntryOut(BaseModel):
 class HistoryOut(BaseModel):
     document_id: str
     versions: list[HistoryEntryOut]
+
+
+# ---------- Search ----------
+
+
+class SearchHitOut(BaseModel):
+    document_id: str
+    version: int  # the version these positions refer to
+    matched_text: str  # exact original characters
+    start: int
+    end: int
+    occurrence: int | None  # n-th exact occurrence of matched_text, as the change engine counts
+    snippet: str  # exact text around the match, containing it once
+    snippet_start: int  # where the snippet begins, so a UI can highlight the match
+
+    @classmethod
+    def of(cls, h: SearchHit) -> "SearchHitOut":
+        return cls.model_validate(h, from_attributes=True)
+
+
+class SearchResponse(BaseModel):
+    query: str
+    total: int  # matches across all pages
+    limit: int
+    offset: int
+    hits: list[SearchHitOut]
+
+    @classmethod
+    def of(cls, page: SearchPage) -> "SearchResponse":
+        return cls(
+            query=page.query,
+            total=page.total,
+            limit=page.limit,
+            offset=page.offset,
+            hits=[SearchHitOut.of(h) for h in page.hits],
+        )

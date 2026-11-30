@@ -1,0 +1,75 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement (this "Agreement") is made as of January 12, 2026 (the "Effective Date") between Quillfeather Software Ltd., a company incorporated in England and Wales with its registered office at 14 Ashgrove Lane, London EC1A 0AA, United Kingdom ("Quillfeather"), and Halvorsen Analytics, Inc., a Delaware corporation with its principal place of business at 1200 Larkspur Avenue, Suite 400, Wilmington, Delaware 19801 ("Halvorsen"). Each of Quillfeather and Halvorsen is a "Party", and the Party disclosing information is the "Disclosing Party" and the Party receiving it is the "Receiving Party".
+
+1. PURPOSE
+
+The Parties wish to exchange information for the purpose of evaluating a possible commercial relationship concerning route optimization software (the "Purpose"). This Agreement sets out the terms on which that information is shared.
+
+2. CONFIDENTIAL INFORMATION
+
+2.1 "Confidential Information" means any information disclosed by the Disclosing Party to the Receiving Party, before or after the Effective Date, in connection with the Purpose, including business plans, pricing, customer lists, product roadmaps, source code, algorithms, technical data, and financial information, whether disclosed orally, in writing, electronically or by demonstration, and whether or not marked as confidential.
+
+2.2 Confidential Information does not include information that: (a) is or becomes generally available to the public other than as a result of disclosure by the Receiving Party in breach of this Agreement; (b) was in the Receiving Party's lawful possession before disclosure by the Disclosing Party; (c) is lawfully obtained by the Receiving Party from a third party who is not under an obligation of confidence; or (d) is developed by the Receiving Party independently and without reference to the Confidential Information.
+
+3. OBLIGATIONS OF THE RECEIVING PARTY
+
+3.1 The Receiving Party shall: (a) keep the Confidential Information secret and confidential; (b) use the Confidential Information solely for the Purpose; (c) not disclose the Confidential Information to any person other than its Representatives who need to know it for the Purpose; and (d) apply at least the same security measures and degree of care to the Confidential Information as it applies to its own confidential information, and in any event no less than a reasonable degree of care.
+
+3.2 "Representatives" means a Party's directors, officers, employees, professional advisers and Affiliates. The Receiving Party shall ensure that each Representative to whom it discloses Confidential Information is informed of its confidential nature and is bound by confidentiality obligations no less protective than those in this Agreement. The Receiving Party is responsible for any breach of this Agreement by its Representatives.
+
+3.3 The Receiving Party shall notify the Disclosing Party promptly, and in any event within five (5) business days, after becoming aware of any unauthorized use or disclosure of the Confidential Information.
+
+4. LEGALLY REQUIRED DISCLOSURE
+
+If the Receiving Party is required by law, regulation or order of a court or governmental body to disclose any Confidential Information, it may do so, provided that, to the extent legally permitted, it gives the Disclosing Party prompt written notice so that the Disclosing Party may seek a protective order or other remedy, and discloses only the portion of the Confidential Information that it is legally required to disclose.
+
+5. RETURN OF INFORMATION
+
+Within thirty (30) days after the Disclosing Party's written request, the Receiving Party shall return or destroy all documents and materials containing the Disclosing Party's Confidential Information and erase it from its systems, so far as reasonably practicable. The Receiving Party may retain one archival copy for the purpose of monitoring its obligations under this Agreement and copies held in routine electronic backups, which remain subject to this Agreement.
+
+6. NO LICENSE OR WARRANTY
+
+6.1 All Confidential Information remains the property of the Disclosing Party. Nothing in this Agreement grants the Receiving Party any license or right in the Confidential Information or any patent, copyright, trade secret or other intellectual property of the Disclosing Party, except the limited right to use it for the Purpose.
+
+6.2 Confidential Information is provided "as is". The Disclosing Party makes no representation or warranty as to its accuracy or completeness.
+
+7. NO OBLIGATION TO PROCEED
+
+Nothing in this Agreement obliges either Party to enter into any further agreement or transaction. Either Party may end discussions about the Purpose at any time by written notice.
+
+8. TERM
+
+This Agreement begins on the Effective Date and continues for one (1) year, unless terminated earlier by either Party on thirty (30) days' written notice. The obligations in Sections 3 to 6 survive expiry or termination for a period of two (2) years after the date of expiry or termination.
+
+9. REMEDIES
+
+Each Party acknowledges that damages alone may not be an adequate remedy for a breach of this Agreement, and that the Disclosing Party is entitled to seek injunctive relief, specific performance or other equitable relief for any threatened or actual breach, without proof of special damage.
+
+10. GENERAL
+
+10.1 This Agreement is the entire agreement between the Parties about its subject matter and supersedes any prior agreements about it.
+
+10.2 Neither Party may assign this Agreement without the prior written consent of the other Party.
+
+10.3 No variation of this Agreement is effective unless it is in writing and signed by both Parties.
+
+10.4 This Agreement and any dispute or claim arising out of or in connection with it are governed by the laws of England and Wales. The courts of England and Wales have exclusive jurisdiction to settle any such dispute or claim.
+
+10.5 A person who is not a Party has no right to enforce any term of this Agreement.
+
+Signed by the authorized representatives of the Parties on the dates below.
+
+QUILLFEATHER SOFTWARE LTD.
+
+Signature: ______________________________
+Name: Harriet Penhaligon
+Title: Director
+Date: ___________________________________
+
+HALVORSEN ANALYTICS, INC.
+
+Signature: ______________________________
+Name: Desmond Okafor-Lind
+Title: Vice President, Operations
+Date: ___________________________________

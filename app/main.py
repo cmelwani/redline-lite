@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.documents import router as documents_router
+from app.api.search import router as search_router
 from app.api.suggestions import router as suggestions_router
 from app.errors import ApiError, InvalidPayloadError
 
@@ -16,6 +17,8 @@ logger = logging.getLogger("redline")
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 app = FastAPI(title="Redline Lite", version="0.1.0")
+# search first since /documents/search must win over /documents/{document_id}
+app.include_router(search_router)
 app.include_router(documents_router)
 app.include_router(suggestions_router)
 

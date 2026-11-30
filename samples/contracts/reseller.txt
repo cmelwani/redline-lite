@@ -1,0 +1,134 @@
+RESELLER AGREEMENT
+
+This Reseller Agreement (this "Agreement") is entered into as of June 2, 2026 (the "Effective Date") between Halvorsen Analytics, Inc., a Delaware corporation with its principal place of business at 1200 Larkspur Avenue, Suite 400, Wilmington, Delaware 19801 ("Vendor"), and Teviot & Rowe Distribution Limited, a company registered in England and Wales with company number 99999999, whose registered office is at 3 Mock Terrace, Manchester M1 1AA, United Kingdom ("Reseller").
+
+1. DEFINITIONS
+
+1.1 "Products" means the Vendor software-as-a-service subscriptions listed in Schedule 1, as Vendor may update that Schedule on notice to Reseller.
+
+1.2 "End Customer" means a customer located in the Territory that purchases a subscription to the Products from Reseller for its own internal use and not for resale.
+
+1.3 "Territory" means the United Kingdom and the Republic of Ireland.
+
+1.4 "Marks" means the trademarks, service marks, logos and trade names of Vendor identified in the brand guidelines that Vendor provides to Reseller.
+
+1.5 "List Price" means Vendor's published price for each Product in the Territory, as in effect on the date of the relevant order.
+
+1.6 "Contract Year" means each twelve (12) month period starting on the Effective Date or an anniversary of it.
+
+1.7 "End Customer Terms" means Vendor's then-current subscription terms that each End Customer must accept before using the Products.
+
+1.8 "Confidential Information" means all non-public information disclosed by one party to the other under this Agreement, including pricing, discount levels, product roadmaps and End Customer lists.
+
+2. APPOINTMENT
+
+2.1 Appointment. Vendor appoints Reseller as a non-exclusive authorized reseller of the Products to End Customers in the Territory, and Reseller accepts the appointment, on the terms of this Agreement.
+
+2.2 Non-Exclusivity. Vendor may appoint other resellers or distributors in the Territory and may sell the Products directly to any customer, including customers in the Territory, without any obligation to Reseller.
+
+2.3 Restrictions. Reseller shall not: (a) actively market or sell the Products outside the Territory; (b) appoint sub-resellers or agents without Vendor's prior written consent; (c) make any representation or warranty about the Products beyond those in the Documentation and End Customer Terms; or (d) bundle the Products with competing software in a way that disparages the Products.
+
+2.4 Deal Registration. Reseller may register a sales opportunity with Vendor through the partner portal. If Vendor approves the registration, Vendor will not quote that opportunity directly or through another reseller for ninety (90) days, and Reseller will receive the additional registration discount in Schedule 2.
+
+3. ORDERS AND END CUSTOMERS
+
+3.1 Orders. Reseller shall submit orders through Vendor's partner portal. Each order is subject to Vendor's acceptance. Vendor will not unreasonably reject an order that complies with this Agreement.
+
+3.2 End Customer Terms. Reseller shall ensure that each End Customer accepts the End Customer Terms before provisioning. Vendor will provide the Products directly to End Customers under the End Customer Terms, and Reseller has no right to modify them.
+
+3.3 First-Line Support. Reseller shall provide first-line support to its End Customers, including answering basic product questions and collecting information about reported issues. Vendor will provide second-line support to Reseller.
+
+4. PRICING AND PAYMENT
+
+4.1 Discounts. Reseller will purchase Products at the List Price less the discount for Reseller's partner tier set out in Schedule 2. Reseller may resell the Products at prices it determines independently.
+
+4.2 Price Changes. Vendor may change the List Price or the discounts in Schedule 2 on sixty (60) days' written notice. Changes do not affect orders accepted before the change takes effect.
+
+4.3 Payment. Vendor will invoice Reseller on acceptance of each order, and annually in advance for renewals. Reseller shall pay each invoice within forty-five (45) days after the invoice date, whether or not Reseller has been paid by the End Customer.
+
+4.4 Currency and Taxes. Prices are stated in pounds sterling. All amounts exclude value added tax, which Reseller shall pay in addition where applicable.
+
+4.5 Late Payment. Vendor may charge interest on late payments at four percent (4%) per year above the Bank of England base rate, and may suspend acceptance of new orders while any invoice is overdue by more than thirty (30) days.
+
+5. MINIMUM COMMITMENT
+
+5.1 Minimum Annual Commitment. Reseller commits to place orders with a total net value of at least four hundred thousand pounds sterling (GBP 400,000) in each Contract Year (the "Minimum Commitment").
+
+5.2 Shortfall. If Reseller's orders in a Contract Year fall short of the Minimum Commitment, Vendor may, at its option and on written notice within sixty (60) days after the end of that Contract Year: (a) move Reseller to a lower partner tier with a lower discount; (b) invoice Reseller for twenty-five percent (25%) of the shortfall; or (c) terminate this Agreement on thirty (30) days' notice.
+
+5.3 Forecasts. Reseller shall provide Vendor with a rolling quarterly sales forecast. Forecasts are not binding orders.
+
+6. TRADEMARKS AND MARKETING
+
+6.1 License. During the term, Vendor grants Reseller a non-exclusive, non-transferable license to use the Marks in the Territory solely to market and resell the Products, in accordance with Vendor's brand guidelines.
+
+6.2 Approval. Reseller shall submit samples of all marketing materials that use the Marks to Vendor for approval before first use. Vendor will respond within ten (10) business days; failure to respond is not approval.
+
+6.3 Ownership. All goodwill arising from Reseller's use of the Marks benefits Vendor. Reseller shall not register or use any trademark, domain name or social media handle that includes or is confusingly similar to any of the Marks.
+
+6.4 Reseller Identification. Vendor may list Reseller as an authorized reseller on Vendor's website.
+
+7. OBLIGATIONS OF RESELLER
+
+Reseller shall: (a) maintain at least two (2) sales staff and one (1) technical staff member certified on the Products; (b) comply with all applicable laws, including anti-bribery and export control laws; (c) keep accurate records of its sales of the Products for at least three (3) years and allow Vendor to inspect them on reasonable notice; and (d) not engage in any deceptive or unethical practice that could harm Vendor's reputation.
+
+8. CONFIDENTIALITY
+
+Each party shall keep the other party's Confidential Information confidential, use it only for the purposes of this Agreement, and not disclose it except to its employees and advisers who need to know it. These obligations survive for three (3) years after this Agreement ends.
+
+9. WARRANTIES, INDEMNITY AND LIABILITY
+
+9.1 Vendor's warranties for the Products are given directly to End Customers in the End Customer Terms. Vendor gives no warranty to Reseller about the Products except that Vendor has the right to appoint Reseller under this Agreement.
+
+9.2 Reseller shall indemnify Vendor against all claims, losses and costs arising from any representation or warranty Reseller makes about the Products that is not authorized by Vendor, or from Reseller's breach of applicable law.
+
+9.3 Vendor shall defend Reseller against any third-party claim that the Products infringe that third party's intellectual property rights in the Territory, and pay any resulting damages finally awarded.
+
+9.4 Neither party is liable for any indirect or consequential loss or for loss of profits. Vendor's total liability to Reseller under this Agreement in any Contract Year is limited to the greater of fifty thousand pounds sterling (GBP 50,000) and the discounts Reseller received in that Contract Year. Nothing in this Agreement limits liability for death or personal injury caused by negligence, or for fraud.
+
+10. TERM AND TERMINATION
+
+10.1 Term. This Agreement begins on the Effective Date and continues for two (2) years. It then renews automatically for successive one (1) year periods unless either party gives at least ninety (90) days' written notice of non-renewal.
+
+10.2 Termination for Convenience. Vendor may terminate this Agreement for convenience on ninety (90) days' written notice. Reseller may terminate for convenience on one hundred eighty (180) days' written notice.
+
+10.3 Termination for Cause. Either party may terminate this Agreement immediately on written notice if the other party commits a material breach that it fails to remedy within thirty (30) days after notice, or becomes insolvent.
+
+10.4 Wind-Down. After expiry or termination for any reason other than Reseller's breach: (a) existing End Customer subscriptions continue until the end of their current term; (b) for a period of six (6) months, Reseller may renew existing End Customer subscriptions for one further term of up to twelve (12) months, but may not sell to new End Customers; and (c) after the wind-down period, Vendor may contract directly with End Customers, and Reseller is not entitled to any commission or compensation for those customers.
+
+10.5 Effect. On termination, Reseller shall stop using the Marks, return or destroy Vendor's Confidential Information, and pay all outstanding amounts within thirty (30) days. Reseller acknowledges that it is not entitled to any termination indemnity, goodwill payment or compensation for loss of business as a result of the expiry or termination of this Agreement, to the extent permitted by law.
+
+11. GENERAL
+
+11.1 Governing Law. This Agreement and any non-contractual obligations arising from it are governed by the laws of England and Wales, and the courts of England have exclusive jurisdiction.
+
+11.2 Assignment. Reseller may not assign or transfer this Agreement without Vendor's prior written consent. Vendor may assign this Agreement to an Affiliate or successor.
+
+11.3 Notices. Notices must be in writing and sent to the addresses above, with a copy by email to the contacts named in Schedule 2.
+
+11.4 Entire Agreement. This Agreement and its Schedules are the entire agreement between the parties about their subject matter.
+
+SCHEDULE 1 - PRODUCTS
+
+Halvorsen Intake (Standard, Professional and Enterprise editions); Halvorsen Reminders add-on; Halvorsen Analytics add-on.
+
+SCHEDULE 2 - PARTNER TIERS AND DISCOUNTS
+
+Gold tier (Minimum Commitment met): 30% off List Price.
+Silver tier: 20% off List Price.
+Registered deal additional discount: 5%.
+Vendor contact: partners@halvorsen.example. Reseller contact: legal@teviot-rowe.example.
+
+Signed for and on behalf of the parties:
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Rafael Montague-Ishii
+Title: Chief Revenue Officer
+
+TEVIOT & ROWE DISTRIBUTION LIMITED
+
+By: ______________________________
+Name: Fionnuala Achterberg
+Title: Managing Director

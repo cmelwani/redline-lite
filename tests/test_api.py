@@ -86,6 +86,7 @@ def test_unexpected_error_is_500_without_leaking_details(client):
         "error_code": "INTERNAL_ERROR",
     }
 
+
 def test_index_page_is_served(client):
     r = client.get("/")
     assert r.status_code == 200

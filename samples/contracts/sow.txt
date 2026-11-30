@@ -1,0 +1,81 @@
+STATEMENT OF WORK NO. 1
+
+This Statement of Work No. 1 (this "SOW") is entered into as of April 1, 2026 (the "SOW Effective Date") under the Master Services Agreement dated March 3, 2026 (the "Agreement") between Halvorsen Analytics, Inc. ("Provider") and Brightwater Logistics LLC ("Customer"). Capitalized terms used but not defined in this SOW have the meanings given in the Agreement. If this SOW conflicts with the Agreement, the Agreement controls except where this SOW expressly states otherwise.
+
+1. PROJECT OVERVIEW
+
+Customer operates a regional freight network and wishes to replace its spreadsheet-based shipment reporting with a central analytics platform. Provider will design and build a data warehouse, connect Customer's transport management and billing systems to it, and deliver a set of operational dashboards (the "Project").
+
+2. SCOPE OF SERVICES
+
+2.1 Discovery. Provider will interview up to twelve (12) Customer stakeholders, document current reporting processes, and produce a requirements specification.
+
+2.2 Data Platform Build. Provider will configure a cloud data warehouse in Customer's existing cloud account, build automated data pipelines from the two source systems named in Section 2.4, and implement data quality checks.
+
+2.3 Dashboards. Provider will build up to eight (8) dashboards covering on-time delivery, lane profitability, carrier performance, and invoice accuracy.
+
+2.4 Source Systems. The source systems in scope are Customer's transport management system and its billing system. Any additional source system requires a change order under Section 2.2 of the Agreement.
+
+2.5 Out of Scope. The following are out of scope: data migration of records older than five (5) years, changes to the source systems themselves, end-user training beyond the sessions in Milestone 4, and ongoing support after the Warranty Period.
+
+3. DELIVERABLES AND MILESTONES
+
+Milestone 1 - Requirements Specification. Target date: April 30, 2026. Fee: $38,000.
+
+Milestone 2 - Data Warehouse and Pipelines in a test environment, with data quality report. Target date: June 26, 2026. Fee: $96,000.
+
+Milestone 3 - Dashboards (all eight (8)) in a test environment. Target date: August 14, 2026. Fee: $72,000.
+
+Milestone 4 - Production go-live, two (2) administrator training sessions, and runbook. Target date: September 11, 2026. Fee: $44,000.
+
+Target dates are estimates. Provider will use commercially reasonable efforts to meet them and will notify Customer promptly of any expected delay.
+
+4. ACCEPTANCE
+
+4.1 Customer shall review each Deliverable within ten (10) business days after Provider notifies Customer that it is ready for review (the "Review Period").
+
+4.2 Before the end of the Review Period, Customer shall either sign an acceptance certificate or give Provider written notice that identifies each material non-conformity with the requirements specification approved in Milestone 1.
+
+4.3 Provider will correct the notified non-conformities and resubmit the Deliverable within ten (10) business days, after which a new Review Period begins. If a Deliverable fails acceptance three (3) times, Customer may terminate this SOW for cause and recover the Fees paid for that Deliverable.
+
+4.4 If Customer does not respond before the end of the Review Period, the Deliverable is deemed accepted.
+
+5. FEES AND INVOICING
+
+5.1 The total fixed Fee for this SOW is $250,000, payable by milestone as set out in Section 3.
+
+5.2 Provider will invoice each milestone Fee on acceptance of the corresponding Deliverable. Customer shall pay each invoice within thirty (30) days after the invoice date, in accordance with Section 3.3 of the Agreement.
+
+5.3 Travel expenses are reimbursable under Section 3.6 of the Agreement and are capped at $15,000 for this SOW.
+
+5.4 Cloud infrastructure costs incurred in Customer's cloud account are paid directly by Customer and are not included in the Fee.
+
+6. PROJECT GOVERNANCE
+
+6.1 Each Party will appoint a project manager. Provider's project manager is Tomasz Ellery-Vance. Customer's project manager is Priya Castellanos.
+
+6.2 The project managers will meet weekly. A steering committee of one executive from each Party will meet monthly to review progress, risks and change requests.
+
+6.3 Key personnel for this SOW are Provider's project manager and lead data engineer. Provider will not remove key personnel from the Project without at least fifteen (15) business days' notice, except in the case of illness, resignation or termination of employment.
+
+7. WARRANTY PERIOD
+
+For thirty (30) days after production go-live (the "Warranty Period"), Provider will correct, at no additional charge, any defect that causes a Deliverable not to conform materially to the requirements specification.
+
+8. ASSUMPTIONS
+
+This SOW assumes that: (a) Customer will provide read access to the source systems within five (5) business days after the SOW Effective Date; (b) Customer's stakeholders will be available for scheduled workshops; and (c) Customer will make decisions on open questions within three (3) business days. If any assumption proves incorrect, the Parties will agree a change order adjusting the timeline and Fees as appropriate.
+
+Agreed by the Parties as of the SOW Effective Date.
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Imogen Talbot-Reyes
+Title: Chief Executive Officer
+
+BRIGHTWATER LOGISTICS LLC
+
+By: ______________________________
+Name: Desmond Okafor-Lind
+Title: Vice President, Operations

@@ -1,0 +1,118 @@
+DATA PROCESSING ADDENDUM
+
+This Data Processing Addendum (this "DPA") forms part of the SaaS Subscription Agreement dated February 16, 2026 (the "Agreement") between Halvorsen Analytics, Inc. ("Provider") and Marrowgate Health Partners, P.C. ("Customer"). This DPA applies to the extent Provider processes Customer Personal Data in providing the Service. Capitalized terms not defined in this DPA have the meanings given in the Agreement.
+
+1. DEFINITIONS
+
+1.1 "Customer Personal Data" means any Personal Data contained in Customer Data that Provider processes on behalf of Customer under the Agreement.
+
+1.2 "Data Protection Laws" means all laws relating to the privacy and protection of Personal Data that apply to the processing under the Agreement, which may include United States federal and state privacy laws, the EU General Data Protection Regulation, and the United Kingdom's data protection legislation.
+
+1.3 "Personal Data" means any information relating to an identified or identifiable natural person.
+
+1.4 "Security Incident" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Customer Personal Data in Provider's possession or control.
+
+1.5 "Subprocessor" means any third party that Provider engages to process Customer Personal Data.
+
+1.6 "Controller", "Processor", "Data Subject" and "processing" have the meanings given in the applicable Data Protection Laws, and equivalent terms such as "business" and "service provider" are to be read accordingly.
+
+2. ROLES AND SCOPE
+
+2.1 Roles. Customer is the Controller of Customer Personal Data and Provider is a Processor acting on Customer's behalf.
+
+2.2 Details of Processing. The subject matter of the processing is the provision of the Service. The processing continues for the Subscription Term and the deletion period in Section 10. The types of Personal Data are names, contact details, appointment details, insurance identifiers and intake form responses. The categories of Data Subjects are Customer's patients, prospective patients and Authorized Users.
+
+2.3 Customer Responsibilities. Customer is responsible for the lawfulness of the Customer Personal Data it submits to the Service, including obtaining any notices and consents required by Data Protection Laws.
+
+3. PROCESSING INSTRUCTIONS
+
+3.1 Provider shall process Customer Personal Data only on Customer's documented instructions, which consist of the Agreement, this DPA, and Customer's configuration and use of the Service, unless processing is required by applicable law, in which case Provider shall inform Customer of that legal requirement before processing unless the law prohibits it.
+
+3.2 Provider shall promptly inform Customer if, in its opinion, an instruction infringes Data Protection Laws. Provider is not obliged to perform a comprehensive legal review of Customer's instructions.
+
+3.3 Provider shall not sell or share Customer Personal Data, retain, use or disclose it for any purpose other than providing the Service, or combine it with personal data Provider receives from other sources, except as permitted by Data Protection Laws.
+
+4. PROVIDER PERSONNEL
+
+Provider shall ensure that every person it authorizes to process Customer Personal Data is subject to a written duty of confidentiality and has received appropriate training in data protection.
+
+5. SUBPROCESSORS
+
+5.1 General Authorization. Customer generally authorizes Provider to engage Subprocessors. Provider's current Subprocessors are listed on its subprocessor web page, which Customer acknowledges having reviewed.
+
+5.2 Notice of New Subprocessors. Provider shall give Customer at least ten (10) days' notice before a new Subprocessor begins processing Customer Personal Data, by updating its subprocessor web page and sending an email to subscribers.
+
+5.3 Objection. Customer may object to a new Subprocessor on reasonable data protection grounds within the notice period. If the parties cannot resolve the objection within fifteen (15) days, Customer's sole remedy is to terminate the affected portion of the Service without penalty.
+
+5.4 Subprocessor Obligations. Provider shall impose on each Subprocessor data protection obligations no less protective than those in this DPA, and remains liable to Customer for each Subprocessor's performance of those obligations.
+
+6. SECURITY MEASURES
+
+6.1 Provider shall implement and maintain appropriate technical and organizational measures to protect Customer Personal Data, taking into account the state of the art, the costs of implementation, and the nature, scope, context and purposes of the processing. These measures include, at a minimum:
+
+(a) encryption of Customer Personal Data in transit using TLS 1.2 or higher and at rest using AES-256 or an equivalent standard;
+(b) role-based access controls, unique user accounts and multi-factor authentication for all personnel with access to production systems;
+(c) logging and monitoring of access to production systems, with logs retained for at least twelve (12) months;
+(d) annual penetration testing by an independent third party and prompt remediation of critical findings;
+(e) documented business continuity and disaster recovery plans, tested at least annually; and
+(f) secure software development practices, including code review and vulnerability scanning.
+
+6.2 Provider may update its security measures from time to time, provided that the updates do not materially reduce the overall protection of Customer Personal Data.
+
+7. SECURITY INCIDENTS
+
+7.1 Provider shall notify Customer of a Security Incident within five (5) business days after Provider confirms that the Security Incident has occurred.
+
+7.2 The notice will describe, to the extent then known, the nature of the Security Incident, the categories and approximate number of Data Subjects and records affected, the likely consequences, and the measures taken or proposed to address it. Provider may provide information in stages as it becomes available.
+
+7.3 Provider shall take reasonable steps to contain and remediate the Security Incident and shall cooperate reasonably with Customer's investigation and any notifications Customer is required to make.
+
+7.4 Provider's notification of or response to a Security Incident is not an acknowledgement of fault or liability.
+
+8. ASSISTANCE AND DATA SUBJECT REQUESTS
+
+8.1 Taking into account the nature of the processing, Provider shall assist Customer by appropriate technical and organizational measures in responding to requests from Data Subjects to exercise their rights under Data Protection Laws. If Provider receives such a request directly, it shall forward it to Customer without responding, except to direct the Data Subject to Customer.
+
+8.2 Provider shall provide reasonable assistance to Customer with data protection impact assessments and consultations with supervisory authorities, to the extent required by Data Protection Laws. Provider may charge reasonable fees for assistance beyond its standard documentation.
+
+9. AUDITS
+
+9.1 Provider shall make available to Customer, on written request no more than once in any twelve (12) month period, a copy of its most recent SOC 2 Type II report or equivalent third-party audit report.
+
+9.2 If the audit report does not reasonably satisfy Customer's obligations under Data Protection Laws, Customer may conduct an on-site audit of Provider's relevant facilities, at Customer's expense, on at least forty-five (45) days' written notice, during normal business hours, and subject to Provider's reasonable confidentiality and security requirements. Customer shall reimburse Provider for the time its personnel spend supporting the audit at Provider's then-current professional services rates.
+
+10. RETURN AND DELETION
+
+On termination or expiry of the Agreement, Provider shall make Customer Personal Data available for export for thirty (30) days in accordance with Section 6.5 of the Agreement, and afterwards shall delete Customer Personal Data from its production systems within ninety (90) days, and from its backups within the following one hundred eighty (180) days, unless applicable law requires further retention. On request, Provider shall confirm deletion in writing.
+
+11. INTERNATIONAL TRANSFERS
+
+11.1 Provider may transfer and process Customer Personal Data in the United States and in any other country where Provider or its Subprocessors operate.
+
+11.2 Where Data Protection Laws require a transfer mechanism for a transfer of Customer Personal Data out of the European Economic Area, Switzerland or the United Kingdom, the parties agree that the standard contractual clauses approved by the relevant authority, as supplemented by the applicable addendum, are incorporated into this DPA, with Customer as data exporter and Provider as data importer.
+
+11.3 If a transfer mechanism relied on under this Section 11 is invalidated, the parties shall work together in good faith to adopt a valid alternative.
+
+12. LIABILITY
+
+Each party's liability arising out of or relating to this DPA is subject to the limitations and exclusions of liability in the Agreement, and any reference in those provisions to the liability of a party means the aggregate liability of that party under the Agreement and this DPA together.
+
+13. ORDER OF PRECEDENCE
+
+If this DPA conflicts with the Agreement, this DPA controls with respect to the processing of Customer Personal Data. If the standard contractual clauses conflict with this DPA, the standard contractual clauses control.
+
+Agreed by the authorized representatives of the parties:
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Rafael Montague-Ishii
+Title: Chief Revenue Officer
+Date: ____________________________
+
+MARROWGATE HEALTH PARTNERS, P.C.
+
+By: ______________________________
+Name: Dr. Anneliese Brandvold
+Title: Managing Partner
+Date: ____________________________

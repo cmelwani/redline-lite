@@ -1,0 +1,143 @@
+SOFTWARE LICENSE AGREEMENT
+
+This Software License Agreement (this "Agreement") is entered into as of May 20, 2026 (the "Effective Date") by and between Fenwright Systems Corporation, a New York corporation with offices at 250 Kestrel Plaza, 18th Floor, New York, New York 10017 ("Licensor"), and Halvorsen Analytics, Inc., a Delaware corporation with its principal place of business at 1200 Larkspur Avenue, Suite 400, Wilmington, Delaware 19801 ("Licensee").
+
+1. DEFINITIONS
+
+1.1 "Software" means Licensor's warehouse management software known as Fenwright WMS, version 8, in object code form, together with all Updates provided to Licensee under this Agreement.
+
+1.2 "Documentation" means the installation guides, user manuals and release notes that Licensor provides for the Software.
+
+1.3 "Designated Site" means Licensee's data center located at the address set out in Exhibit A, or any replacement site notified to Licensor in writing.
+
+1.4 "Named Users" means the individuals Licensee authorizes to use the Software, up to the number stated in Exhibit A.
+
+1.5 "Updates" means bug fixes, patches, maintenance releases and new versions of the Software that Licensor makes generally available to its customers who pay for Maintenance and Support.
+
+1.6 "License Fee" means the one-time fee for the license granted in Section 2, as set out in Exhibit A.
+
+1.7 "Confidential Information" means the Software, the Documentation, the terms of this Agreement, and any other non-public information that a party discloses to the other and identifies as confidential.
+
+2. LICENSE GRANT
+
+2.1 Grant. Subject to Licensee's payment of the License Fee and compliance with this Agreement, Licensor grants Licensee a perpetual, non-exclusive, non-transferable license to install and run the Software on servers at the Designated Site, and to permit its Named Users to use the Software, solely for Licensee's and its subsidiaries' internal business operations.
+
+2.2 Copies. Licensee may make a reasonable number of copies of the Software for backup, disaster recovery, testing and development purposes, provided that each copy retains all proprietary notices.
+
+2.3 Restrictions. Licensee shall not: (a) decompile, disassemble or reverse engineer the Software, except to the extent permitted by applicable law notwithstanding this restriction; (b) modify, translate or create derivative works of the Software; (c) rent, lease, lend, sublicense or provide the Software on a service bureau or hosted basis to third parties; (d) remove or alter any proprietary notices; (e) exceed the number of Named Users; or (f) use the Software outside the Designated Site without Licensor's prior written consent.
+
+2.4 Third-Party Components. The Software may include third-party open source components, which are licensed under their own terms as listed in the Documentation. Nothing in this Agreement restricts Licensee's rights under those open source licenses.
+
+2.5 Reservation of Rights. Licensor and its licensors retain all right, title and interest in the Software and Documentation. No rights are granted except as expressly stated in this Agreement.
+
+3. DELIVERY AND INSTALLATION
+
+Licensor will make the Software available for electronic download within five (5) business days after the Effective Date. Licensee is responsible for installation unless the parties agree a separate statement of work for installation services.
+
+4. FEES
+
+4.1 License Fee. Licensee shall pay the License Fee within thirty (30) days after the Effective Date.
+
+4.2 Maintenance Fees. Licensee shall pay annual Maintenance and Support fees equal to twenty-two percent (22%) of the License Fee, invoiced annually in advance. Licensor may increase the Maintenance and Support fees for any renewal year by up to five percent (5%) over the prior year's fees, on at least sixty (60) days' notice before the renewal date.
+
+4.3 Additional Users. Licensee may add Named Users at Licensor's then-current list price, prorated for Maintenance and Support.
+
+5. MAINTENANCE AND SUPPORT
+
+5.1 Term. Maintenance and Support begins on the Effective Date and continues for one (1) year, renewing for successive one-year periods unless Licensee gives at least thirty (30) days' notice of non-renewal.
+
+5.2 Services. During the Maintenance and Support term, Licensor will: (a) provide Updates when they become generally available; (b) provide telephone and web support from 7:00 a.m. to 7:00 p.m. Eastern Time on business days; and (c) use commercially reasonable efforts to correct reproducible errors in the Software according to the following targets:
+
+    Severity 1 (production down): response within 1 hour; workaround within 24 hours.
+    Severity 2 (major function impaired): response within 4 hours; workaround within 3 business days.
+    Severity 3 (minor issue): response within 1 business day; fix in a future Update.
+
+5.3 Supported Versions. Licensor supports the current major version of the Software and the immediately preceding major version.
+
+5.4 Reinstatement. If Licensee lets Maintenance and Support lapse and later wishes to reinstate it, Licensee shall pay the fees that would have been payable for the lapsed period plus a reinstatement fee of fifteen percent (15%).
+
+6. SOURCE CODE ESCROW
+
+6.1 Deposit. Within sixty (60) days after the Effective Date, Licensor shall deposit the source code of the Software, together with build instructions and other materials reasonably necessary for a skilled programmer to maintain and compile it (the "Deposit Materials"), with an independent escrow agent under a three-party escrow agreement. Licensor shall update the Deposit Materials within thirty (30) days after each major release.
+
+6.2 Release Conditions. Licensee is entitled to receive the Deposit Materials if: (a) Licensor ceases to carry on business in the ordinary course; (b) Licensor becomes the subject of bankruptcy or insolvency proceedings that are not dismissed within sixty (60) days; or (c) Licensor discontinues Maintenance and Support for the Software while Licensee is current on its Maintenance and Support fees, and does not cure within thirty (30) days after written notice.
+
+6.3 Use of Released Materials. If the Deposit Materials are released, Licensee may use them solely to support and maintain the Software for its own internal use under the license in Section 2, and shall treat them as Licensor's Confidential Information.
+
+6.4 Escrow Fees. Licensee shall pay the escrow agent's fees.
+
+7. AUDIT
+
+7.1 Records. Licensee shall keep accurate records of the number of Named Users and the locations at which the Software is installed.
+
+7.2 Audit Rights. Licensor may, no more than once per calendar year and on at least thirty (30) days' notice, audit Licensee's use of the Software to verify compliance with this Agreement. Audits will be conducted during normal business hours in a manner that does not unreasonably interfere with Licensee's operations.
+
+7.3 Underpayment. If an audit reveals that Licensee has exceeded its licensed quantities, Licensee shall pay the applicable fees for the excess at Licensor's then-current list price within thirty (30) days. If the underpayment exceeds five percent (5%) of the fees payable for the audited period, Licensee shall also reimburse Licensor's reasonable audit costs.
+
+8. WARRANTIES
+
+8.1 Performance Warranty. Licensor warrants that, for ninety (90) days after delivery (the "Warranty Period"), the Software will perform substantially in accordance with the Documentation. If Licensee reports a breach of this warranty during the Warranty Period, Licensor shall, at its option, correct the non-conformity or replace the Software, or, if neither is achieved within thirty (30) days, accept the return of the Software and refund the License Fee.
+
+8.2 Malicious Code. Licensor warrants that the Software, as delivered, will not contain any virus, trojan horse, time bomb or other code designed to disable or damage Licensee's systems or data.
+
+8.3 Disclaimer. EXCEPT FOR THE EXPRESS WARRANTIES IN THIS SECTION 8, THE SOFTWARE IS LICENSED "AS IS" AND LICENSOR DISCLAIMS ALL IMPLIED WARRANTIES, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+9. INTELLECTUAL PROPERTY INDEMNITY
+
+9.1 Defense. Licensor shall defend Licensee and its officers, directors and employees against any claim by a third party that the Software, as delivered and used in accordance with this Agreement, infringes any patent, copyright or trademark, or misappropriates any trade secret, and shall indemnify Licensee for all damages, costs and reasonable attorneys' fees finally awarded or agreed in settlement.
+
+9.2 Remedies. If the Software is or may become subject to such a claim, Licensor may, at its expense: (a) obtain for Licensee the right to continue using the Software; (b) modify the Software so that it is non-infringing without material loss of functionality; or (c) if neither (a) nor (b) is commercially reasonable, terminate the license for the affected Software and refund the License Fee, less straight-line depreciation over five (5) years from the Effective Date.
+
+9.3 Exclusions. Licensor has no obligation under this Section 9 for claims arising from modifications not made by Licensor, combinations with products not supplied by Licensor where the claim would not have arisen but for the combination, or use of a superseded version of the Software after Licensor provided a non-infringing Update.
+
+10. LIMITATION OF LIABILITY
+
+10.1 EXCEPT FOR LICENSOR'S OBLIGATIONS UNDER SECTION 9 AND EITHER PARTY'S BREACH OF SECTION 11, NEITHER PARTY'S CUMULATIVE LIABILITY UNDER THIS AGREEMENT WILL EXCEED THE LICENSE FEE PAID UNDER THIS AGREEMENT.
+
+10.2 IN NO EVENT WILL EITHER PARTY BE LIABLE FOR ANY CONSEQUENTIAL, INCIDENTAL, INDIRECT OR SPECIAL DAMAGES, INCLUDING LOST PROFITS OR LOSS OF DATA.
+
+11. CONFIDENTIALITY
+
+Each party shall protect the other party's Confidential Information using at least reasonable care, use it only for the purposes of this Agreement, and not disclose it except to its employees and contractors who need to know it and are bound by similar obligations. These obligations continue for five (5) years after termination, and for the Software and Deposit Materials for as long as Licensee retains them.
+
+12. TERM AND TERMINATION
+
+12.1 This Agreement continues in effect until terminated under this Section 12.
+
+12.2 Licensor may terminate this Agreement if Licensee materially breaches Section 2.3 or fails to pay any amount due, and does not cure the breach within thirty (30) days after written notice.
+
+12.3 On termination, Licensee shall stop using the Software and destroy all copies, and certify the destruction in writing within fifteen (15) days.
+
+13. GENERAL
+
+13.1 Governing Law. This Agreement is governed by the laws of the State of New York, without regard to its conflict of laws rules. The parties consent to the exclusive jurisdiction of the state and federal courts in New York County, New York.
+
+13.2 Export. Licensee shall comply with all applicable export control laws in its use of the Software.
+
+13.3 Assignment. Licensee may not assign this Agreement except to a successor to all or substantially all of its business that agrees in writing to be bound by it, on notice to Licensor.
+
+13.4 Notices. Notices must be in writing and delivered to the addresses above by courier or certified mail.
+
+13.5 Entire Agreement. This Agreement, including Exhibit A, is the entire agreement between the parties concerning the Software.
+
+EXHIBIT A - ORDER DETAILS
+
+Software: Fenwright WMS, version 8, Enterprise Edition
+Named Users: 150
+Designated Site: Licensee data center, 1200 Larkspur Avenue, Suite 400, Wilmington, Delaware 19801
+License Fee: $420,000
+Annual Maintenance and Support Fee (Year 1): $92,400
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the Effective Date.
+
+FENWRIGHT SYSTEMS CORPORATION
+
+By: ______________________________
+Name: Cornelius Abara-Whitfield
+Title: General Counsel
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Margit Solheim-Duarte
+Title: Chief Information Officer

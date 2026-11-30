@@ -1,0 +1,99 @@
+EMPLOYMENT OFFER LETTER
+
+Halvorsen Analytics, Inc.
+1200 Larkspur Avenue, Suite 400
+Wilmington, Delaware 19801
+
+September 21, 2026
+
+Rosalind Vantongeren
+42 Imaginary Drive
+Philadelphia, Pennsylvania 19103
+
+Dear Rosalind:
+
+Halvorsen Analytics, Inc. (the "Company") is pleased to offer you employment on the terms in this letter (the "Offer Letter").
+
+1. POSITION
+
+1.1 Role. You will be employed as Senior Data Engineer, reporting to the Director of Platform Engineering. Your duties will be those customarily associated with that role and any other duties the Company reasonably assigns.
+
+1.2 Start Date. Your employment will begin on October 19, 2026, or another date we agree in writing (the "Start Date").
+
+1.3 Location. You will work from the Company's Wilmington office at least three (3) days per week, and may work remotely on other days in accordance with Company policy.
+
+1.4 Full Attention. While employed, you will devote your full business time to the Company and will not engage in any other employment or business activity without the Company's prior written consent.
+
+2. COMPENSATION
+
+2.1 Base Salary. You will receive an annual base salary of $186,000, paid in accordance with the Company's regular payroll schedule and subject to applicable withholdings.
+
+2.2 Annual Bonus. You will be eligible for an annual performance bonus with a target of fifteen percent (15%) of your base salary, based on Company and individual performance as determined by the Company in its discretion. You must be employed on the payment date to earn any bonus.
+
+2.3 Equity. Subject to approval by the Company's Board of Directors, you will be granted an option to purchase 12,000 shares of the Company's common stock under the Company's equity incentive plan, at an exercise price equal to fair market value on the grant date. The option will vest over four (4) years, with twenty-five percent (25%) vesting on the first anniversary of the Start Date and the rest in equal monthly installments over the following thirty-six (36) months, subject to your continued service. The grant will be governed by the plan and a separate award agreement.
+
+3. BENEFITS
+
+You will be eligible to participate in the Company's employee benefit plans, including medical, dental and vision insurance, a 401(k) plan with Company matching, and life and disability insurance, subject to the terms of those plans. You will receive twenty (20) days of paid time off per year, accruing per pay period, plus Company holidays. The Company may change its benefit plans from time to time.
+
+4. AT-WILL EMPLOYMENT
+
+Your employment with the Company is "at will". Either you or the Company may end the employment relationship at any time, with or without cause and with or without notice. We ask that you give at least two (2) weeks' notice if you resign. The at-will nature of your employment may be changed only in a written agreement signed by you and the Company's Chief Executive Officer.
+
+5. CONFIDENTIALITY
+
+5.1 You will have access to Confidential Information of the Company and its customers. "Confidential Information" means all non-public information concerning the business, technology, customers, finances and personnel of the Company or its customers, in whatever form.
+
+5.2 During and after your employment, you will hold Confidential Information in strict confidence, use it only for the Company's benefit, and not disclose it to anyone outside the Company without authorization. On the end of your employment, you will return all Company property and Confidential Information.
+
+5.3 Nothing in this Offer Letter restricts you from reporting possible violations of law to a government agency, discussing wages or working conditions as permitted by law, or making disclosures protected by applicable whistleblower laws.
+
+6. INVENTION ASSIGNMENT
+
+6.1 You agree to assign, and hereby assign, to the Company all inventions, works of authorship, developments, designs and improvements that you make, conceive or reduce to practice, alone or with others, during your employment that relate to the Company's business or result from work you perform for the Company ("Inventions"), together with all intellectual property rights in them.
+
+6.2 This assignment does not apply to any invention that you develop entirely on your own time without using the Company's equipment, supplies, facilities or Confidential Information, unless it relates to the Company's business or actual or demonstrably anticipated research or development, or results from work you performed for the Company.
+
+6.3 You will promptly disclose all Inventions to the Company and sign any documents reasonably needed to secure the Company's rights. You have listed in Attachment 1 any inventions you made before your employment that you wish to exclude.
+
+7. RESTRICTIVE COVENANTS
+
+7.1 Non-Competition. For a period of twenty-four (24) months after your employment ends for any reason, you will not, anywhere in the United States, work for, advise or have any interest in any business that provides data analytics, data engineering or business intelligence products or services.
+
+7.2 Non-Solicitation of Customers. For twelve (12) months after your employment ends, you will not solicit any customer of the Company with whom you had material contact during the last two (2) years of your employment for the purpose of providing competing services.
+
+7.3 Non-Solicitation of Employees. For twelve (12) months after your employment ends, you will not solicit any Company employee to leave the Company.
+
+7.4 You agree that these restrictions are reasonable and necessary to protect the Company's legitimate business interests.
+
+8. CONDITIONS
+
+This offer is contingent on satisfactory completion of a background check and your providing documentation of your eligibility to work in the United States within three (3) business days after the Start Date.
+
+9. GOVERNING LAW
+
+This Offer Letter is governed by the laws of the State of Delaware.
+
+10. ENTIRE AGREEMENT
+
+This Offer Letter, together with the equity plan and award agreement, is the entire agreement between you and the Company about your employment and supersedes any prior discussions or representations.
+
+To accept this offer, please sign and return this letter by September 30, 2026.
+
+We look forward to working with you.
+
+Sincerely,
+
+HALVORSEN ANALYTICS, INC.
+
+By: ______________________________
+Name: Imogen Talbot-Reyes
+Title: Chief Executive Officer
+
+ACCEPTED AND AGREED:
+
+______________________________
+Rosalind Vantongeren
+Date: ________________________
+
+Attachment 1 - Prior Inventions: None.

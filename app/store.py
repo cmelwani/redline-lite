@@ -17,7 +17,9 @@ from datetime import UTC, datetime
 from typing import Literal
 
 from app.core.changes import AppliedChange, Change, RangeTarget, apply_changes
+from app.core.index import InvertedIndex
 from app.core.remap import Remapper
+from app.core.search import DEFAULT_LIMIT, SearchableDoc, SearchPage, search
 from app.errors import (
     AgentMustSuggestError,
     DocumentNotFoundError,
@@ -110,6 +112,7 @@ class DocumentStore:
         self._suggestion_ids = itertools.count(1)
         # FastAPI runs sync endpoints in a thread pool, so writes need a lock.
         self._lock = threading.Lock()
+        self._index = InvertedIndex()
 
     # ---------- Documents ----------
 
@@ -125,6 +128,7 @@ class DocumentStore:
                 updated_at=now,
             )
             self._docs[doc.id] = doc
+            self._index.index_document(doc.id, text)
             self._suggestions[doc.id] = {}
             self._history[doc.id] = [
                 HistoryEntry(
@@ -150,6 +154,32 @@ class DocumentStore:
         # sorted() is stable, so equal timestamps keep their input order; reverse
         # insertion order first so ties come out newest-created first.
         return sorted(reversed(docs), key=lambda d: d.updated_at, reverse=True)
+
+    def search(
+        self,
+        query: str,
+        document_ids: list[str] | None = None,
+        limit: int = DEFAULT_LIMIT,
+        offset: int = 0,
+    ) -> SearchPage:
+        """Search every document, or only `document_ids`. Current text only.
+
+        Runs under the lock, so results come from one consistent state: never a
+        document halfway through an accept, and positions match `version`.
+        """
+        with self._lock:
+            if document_ids is None:
+                scope = self._docs
+            else:
+                missing = [d for d in document_ids if d not in self._docs]
+                if missing:
+                    raise DocumentNotFoundError(
+                        f"Document(s) not found: {', '.join(missing)}",
+                        details={"document_ids": missing},
+                    )
+                scope = {d: self._docs[d] for d in document_ids}
+            docs = {d: SearchableDoc(doc.text, doc.version) for d, doc in scope.items()}
+            return search(self._index, docs, query, limit=limit, offset=offset)
 
     def history(self, doc_id: str) -> list[HistoryEntry]:
         with self._lock:
@@ -313,6 +343,7 @@ class DocumentStore:
         now = datetime.now(UTC)
         new_doc = replace(doc, text=result.text, version=doc.version + 1, updated_at=now)
         self._docs[doc.id] = new_doc
+        self._index.index_document(doc.id, new_doc.text)
         self._history[doc.id].append(
             HistoryEntry(
                 version=new_doc.version,
