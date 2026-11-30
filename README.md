@@ -312,9 +312,36 @@ Limits:
 - A request can contain up to 100 changes, since each quoted change scans the
   document once.
 - The AI endpoint only takes up to 200k characters without a `selection`.
-- The UI shows documents over 200k characters in 200k-character windows, because
-  drawing 10MB of text in a browser freezes it. Search jumps the window to a hit, and
-  every action still applies to the whole document.
+- The UI shows documents over 200k characters in pages of 200k characters, because
+  drawing 10MB of text in a browser freezes it. Search turns to the page with the hit,
+  and every action still applies to the whole document.
+
+## Future features
+
+Search today only finds the exact words you type. Lawyers usually ask in their own
+words ("can we terminate early?"), so the next step is search and questions that work
+on meaning. These follow the same rules as the rest of the app: answers quote the
+contract, and AI only suggests.
+
+- **Semantic search.** Chunk contracts by clause and embed each one. Rank results with
+  a hybrid score, mostly embedding similarity plus a small BM25 keyword weight, so rare
+  exact terms like "perpetual" still surface. Choose the embedding model with a
+  retrieval eval, and re-embed only the clauses an edit touches.
+- **Ask a contract (RAG).** The LLM answers from the best-matching clauses and quotes
+  them. Quotes that aren't in the contract are dropped, the same way AI suggestions
+  are checked by the change engine.
+- **Ask every contract.** "Which contracts have a non-compete?" runs as a background
+  job that asks each contract separately, with a cheap model, and fills in one row per
+  contract.
+- **Our side.** Each contract calls the company something different ("the Customer",
+  "Licensor"). The LLM suggests which party is us and a person confirms it, so
+  questions and AI suggestions can be asked as "we".
+- **Playbook review.** Check contracts against the company's rules (e.g. "liability
+  capped at 12 months of fees"). Each broken rule becomes an agent suggestion in the
+  normal review queue.
+
+In production, embeddings would live in each company's own Postgres (pgvector) and
+the LLM would run on Bedrock in the company's AWS account.
 
 ## Project layout
 

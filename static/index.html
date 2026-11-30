@@ -214,8 +214,9 @@ $('create').onclick = () => run(async () => {
 
 // ---------- Rendering the document with redlines and search hits ----------
 
-// Rendering a 10 MB document into the page freezes the browser, so long documents show
-// a window of it. Search jumps the window to a hit; every API action still covers it all.
+// Rendering a 10 MB document into the page freezes the browser, so long documents are
+// shown one page (MAX_VIEW characters) at a time. Search turns to the hit's page; every
+// API action still covers the whole document.
 const MAX_VIEW = 200_000;
 
 function renderDoc() {
@@ -225,7 +226,9 @@ function renderDoc() {
   const chars = /[\uD800-\uDFFF]/.test(doc.text) ? Array.from(doc.text) : null;
   const total = chars ? chars.length : doc.text.length;
   const slice = (a, b) => (chars ? chars.slice(a, b).join('') : doc.text.slice(a, b));
-  const from = Math.max(0, Math.min(state.viewStart, total - MAX_VIEW));
+  const pages = Math.max(1, Math.ceil(total / MAX_VIEW));
+  const page = Math.min(Math.floor(state.viewStart / MAX_VIEW), pages - 1);  // 0-based
+  const from = page * MAX_VIEW;
   const to = Math.min(total, from + MAX_VIEW);
   const inView = (x) => x.start >= from && x.end <= to;
 
@@ -259,12 +262,11 @@ function renderDoc() {
   }
   html += plain(pos, to);
 
-  const windowed = total > MAX_VIEW;
-  const nav = windowed ? `<div class="row muted" style="margin: 0 0 12px">
-      <span>Large document: showing characters ${from.toLocaleString()}–${to.toLocaleString()}
-        of ${total.toLocaleString()}. Search to jump to text.</span>
-      <button data-view="${from - MAX_VIEW}" ${from === 0 ? 'disabled' : ''}>Earlier</button>
-      <button data-view="${to}" ${to === total ? 'disabled' : ''}>Later</button></div>` : '';
+  const nav = pages > 1 ? `<div class="row muted" style="margin: 0 0 12px">
+      <button data-view="${from - MAX_VIEW}" ${page === 0 ? 'disabled' : ''}>← Previous page</button>
+      <span>Page ${page + 1} of ${pages}</span>
+      <button data-view="${to}" ${page === pages - 1 ? 'disabled' : ''}>Next page →</button>
+      <span>Search to jump to text.</span></div>` : '';
   $('doc').innerHTML = `<div class="panel">
     <div id="doc-title"><h2>${esc(doc.title)}</h2>
       <span class="muted">v${doc.version} · ${state.pending.length} pending</span></div>
@@ -327,8 +329,9 @@ async function search() {
 
 async function useHit(hit) {  // search → edit: a hit is a ready-made change target
   if (hit.document_id !== state.doc.id) await openDoc(hit.document_id, true);
-  if (hit.start < state.viewStart || hit.end > state.viewStart + MAX_VIEW) {  // bring it into view
-    state.viewStart = Math.max(0, hit.start - 2_000);
+  const hitPage = Math.floor(hit.start / MAX_VIEW) * MAX_VIEW;
+  if (hitPage !== Math.floor(state.viewStart / MAX_VIEW) * MAX_VIEW) {  // turn to the hit's page
+    state.viewStart = hitPage;
     renderDoc();
   }
   $('doc-text').querySelector(`span[data-o="${hit.start}"]`)?.scrollIntoView({ block: 'center' });
