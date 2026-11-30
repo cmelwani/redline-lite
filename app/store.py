@@ -6,10 +6,11 @@ it in under the lock, so a reader never sees a half-applied change.
 
 import itertools
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 
-from app.errors import DocumentNotFoundError
+from app.core.changes import Change, ChangeResult, apply_changes
+from app.errors import DocumentNotFoundError, VersionConflictError
 
 TITLE_MAX_CHARS = 80
 
@@ -57,11 +58,40 @@ class DocumentStore:
         with self._lock:
             return self._find(doc_id)
 
-    def list(self) -> list[Document]:
+    def all(self) -> list[Document]:
         """Every document, most recently updated first."""
         with self._lock:
             docs = list(self._docs.values())
         return sorted(docs, key=lambda d: d.updated_at, reverse=True)
+
+    def apply(
+        self, doc_id: str, expected_version: int, changes: list[Change]
+    ) -> tuple[Document, ChangeResult]:
+        """Apply a batch if the document is still at `expected_version`.
+
+        Check-and-write happens under one lock, so two clients that read the
+        same version can't both win: the second gets VERSION_CONFLICT.
+        """
+        with self._lock:
+            doc = self._find(doc_id)
+            if doc.version != expected_version:
+                raise VersionConflictError(
+                    f"Document is at version {doc.version}; "
+                    f"the request was based on version {expected_version}",
+                    details={
+                        "current_version": doc.version,
+                        "expected_version": expected_version,
+                    },
+                )
+            result = apply_changes(doc.text, changes)  # raises before anything is saved
+            new = replace(
+                doc,
+                text=result.text,
+                version=doc.version + 1,
+                updated_at=datetime.now(UTC),
+            )
+            self._docs[doc_id] = new
+            return new, result
 
     def _find(self, doc_id: str) -> Document:
         doc = self._docs.get(doc_id)
