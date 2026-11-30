@@ -5,17 +5,21 @@ from fastapi import APIRouter, Depends, Header, Response, status
 from app.errors import InvalidPayloadError, PreconditionRequiredError
 from app.models import (
     AppliedChangeOut,
+    ChangesRequest,
     CreateDocumentRequest,
     DocumentOut,
     DocumentSummaryOut,
-    PatchDocumentRequest,
-    PatchDocumentResponse,
+    EditDocumentResponse,
+    HistoryEntryOut,
+    HistoryOut,
+    SuggestionOut,
 )
 from app.store import Document, DocumentStore, get_store
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 StoreDep = Annotated[DocumentStore, Depends(get_store)]
+IfMatch = Annotated[str | None, Header()]
 
 
 def etag(doc: Document) -> str:
@@ -24,7 +28,7 @@ def etag(doc: Document) -> str:
 
 
 def parse_if_match(value: str | None) -> int:
-    """The version a write is based on, from an If-Match header like "3"."""
+    """The version a request is based on, from an If-Match header like "3"."""
     if value is None:
         raise PreconditionRequiredError(
             "If-Match header is required: send the ETag from GET /documents/{id}"
@@ -45,7 +49,7 @@ def list_documents(store: StoreDep) -> list[DocumentSummaryOut]:
 def create_document(
     body: CreateDocumentRequest, response: Response, store: StoreDep
 ) -> DocumentOut:
-    doc = store.create(body.text, title=body.title)
+    doc = store.create(body.text, title=body.title, author=body.author)
     response.headers["ETag"] = etag(doc)
     response.headers["Location"] = f"/documents/{doc.id}"
     return DocumentOut.of(doc)
@@ -60,18 +64,38 @@ def get_document(document_id: str, response: Response, store: StoreDep) -> Docum
 
 
 @router.patch("/{document_id}")
-def patch_document(
+def edit_document(
     document_id: str,
-    body: PatchDocumentRequest,
+    body: ChangesRequest,
     response: Response,
     store: StoreDep,
-    if_match: Annotated[str | None, Header()] = None,
-) -> PatchDocumentResponse:
-    """Apply a batch of changes atomically. Requires If-Match (optimistic locking)."""
-    expected = parse_if_match(if_match)
-    doc, result = store.apply(document_id, expected, [c.to_engine() for c in body.changes])
+    if_match: IfMatch = None,
+) -> EditDocumentResponse:
+    """Edit in one call: the author suggests and accepts their own changes.
+
+    One new version for the whole batch, recorded in history like any accept.
+    Agents get 403 AGENT_MUST_SUGGEST: they must use POST .../suggestions.
+    """
+    doc, suggestions, applied = store.edit(
+        document_id,
+        parse_if_match(if_match),
+        [c.to_engine() for c in body.changes],
+        author=body.author,
+        author_type=body.author_type,
+        note=body.note,
+    )
     response.headers["ETag"] = etag(doc)
-    return PatchDocumentResponse(
+    return EditDocumentResponse(
         **DocumentOut.of(doc).model_dump(),
-        applied=[AppliedChangeOut.of(a) for a in result.applied],
+        suggestions=[SuggestionOut.of(s) for s in suggestions],
+        applied=[AppliedChangeOut.of(a) for a in applied],
+    )
+
+
+@router.get("/{document_id}/history")
+def get_history(document_id: str, store: StoreDep) -> HistoryOut:
+    """Every version, oldest first: who suggested each change and who accepted it."""
+    return HistoryOut(
+        document_id=document_id,
+        versions=[HistoryEntryOut.of(e) for e in store.history(document_id)],
     )

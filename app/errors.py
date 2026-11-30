@@ -40,6 +40,13 @@ class DocumentNotFoundError(ApiError):
     error_code = "DOCUMENT_NOT_FOUND"
 
 
+class AgentMustSuggestError(ApiError):
+    """An agent tried to edit directly; agents may only suggest."""
+
+    status_code = 403
+    error_code = "AGENT_MUST_SUGGEST"
+
+
 # ---------- Concurrency (If-Match / ETag) ----------
 
 
@@ -57,7 +64,7 @@ class PreconditionRequiredError(ApiError):
     error_code = "PRECONDITION_REQUIRED"
 
 
-# ---------- Change engine (used from step 2) ----------
+# ---------- Change engine ----------
 
 
 class TextNotFoundError(ApiError):
@@ -78,3 +85,18 @@ class OverlappingChangesError(ApiError):
 class InvalidRangeError(ApiError):
     status_code = 422
     error_code = "INVALID_RANGE"
+
+
+# ---------- Suggestions ----------
+
+
+class SuggestionNotFoundError(ApiError):
+    status_code = 404
+    error_code = "SUGGESTION_NOT_FOUND"
+
+
+class SuggestionNotPendingError(ApiError):
+    """Already accepted, rejected, or outdated: it can't be resolved again."""
+
+    status_code = 409
+    error_code = "SUGGESTION_NOT_PENDING"

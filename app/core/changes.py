@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Literal
 
-from app.core.text import find_all, snippet_bounds
+from app.core.text import find_all, find_all_overlapping, snippet_bounds
 from app.errors import (
     AmbiguousMatchError,
     InvalidPayloadError,
@@ -23,7 +23,7 @@ from app.errors import (
     TextNotFoundError,
 )
 
-MAX_CHANGES_PER_BATCH = 500  # each text target scans the document once
+MAX_CHANGES_PER_BATCH = 100  # each text target scans the document once
 CONTEXT_RADIUS = 30  # characters on each side of a match in AMBIGUOUS_MATCH details
 MAX_MATCHES_IN_ERROR = 10  # keep error responses small
 
@@ -193,7 +193,8 @@ def _within_context(text: str, target: TextTarget, positions: list[int], index: 
             "Target text appears more than once in the context", details={"change_index": index}
         )
 
-    candidates = {start + offset for start in find_all(text, context)}
+    candidates = {start + offset for start in find_all_overlapping(text, context)}
+
     return [p for p in positions if p in candidates]
 
 

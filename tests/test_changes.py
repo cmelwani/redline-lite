@@ -130,6 +130,12 @@ def test_empty_target_text_is_invalid():
         apply_changes(TEXT, [replace("", "x")])
 
 
+def test_context_that_overlaps_itself_is_still_ambiguous():
+    text = "Net 30 days, Net 30 days, Net"
+    with pytest.raises(AmbiguousMatchError):
+        apply_changes(text, [replace("30", "45", context="Net 30 days, Net")])
+
+
 # ---------- Range targets ----------
 
 

@@ -17,7 +17,7 @@ from app.core.changes import (
     RangeTarget,
     TextTarget,
 )
-from app.store import Document
+from app.store import AuthorType, Document, HistoryEntry, Suggestion, SuggestionStatus
 
 
 class RequestModel(BaseModel):
@@ -30,6 +30,7 @@ class RequestModel(BaseModel):
 class CreateDocumentRequest(RequestModel):
     text: str
     title: str | None = Field(default=None, max_length=200)
+    author: str | None = Field(default=None, max_length=200)
 
 
 class DocumentOut(BaseModel):
@@ -104,8 +105,17 @@ class ChangeIn(RequestModel):
         return Change(target=target, replacement=self.replacement)
 
 
-class PatchDocumentRequest(RequestModel):
+class ChangesRequest(RequestModel):
+    """Body for both POST .../suggestions (propose) and PATCH /documents/{id} (edit)."""
+
     changes: list[ChangeIn] = Field(min_length=1, max_length=MAX_CHANGES_PER_BATCH)
+    author: str = Field(min_length=1, max_length=200)
+    author_type: AuthorType = "human"
+    note: str | None = Field(default=None, max_length=2000)
+
+
+class ResolveSuggestionRequest(RequestModel):
+    reviewer: str = Field(min_length=1, max_length=200)
 
 
 class AppliedChangeOut(BaseModel):
@@ -122,5 +132,63 @@ class AppliedChangeOut(BaseModel):
         return cls.model_validate(a, from_attributes=True)
 
 
-class PatchDocumentResponse(DocumentOut):
+class SuggestedSpanOut(BaseModel):
+    start: int
+    end: int
+    old_text: str
+
+
+class SuggestionOut(BaseModel):
+    id: str
+    document_id: str
+    status: SuggestionStatus
+    spans: list[SuggestedSpanOut]
+    replacement: str
+    author: str
+    author_type: AuthorType
+    note: str | None
+    base_version: int
+    created_at: datetime
+    resolved_by: str | None
+    resolved_at: datetime | None
+
+    @classmethod
+    def of(cls, s: Suggestion) -> "SuggestionOut":
+        return cls.model_validate(s, from_attributes=True)
+
+
+class CreateSuggestionsResponse(BaseModel):
+    suggestions: list[SuggestionOut]
+    preview: str  # the text with just these suggestions applied; nothing is saved
+
+
+class AcceptSuggestionResponse(DocumentOut):
+    suggestion: SuggestionOut
     applied: list[AppliedChangeOut]
+
+
+class EditDocumentResponse(DocumentOut):
+    suggestions: list[SuggestionOut]  # created and accepted in the same step
+    applied: list[AppliedChangeOut]  # index = position in `suggestions`
+
+
+# ---------- History ----------
+
+
+class HistoryEntryOut(BaseModel):
+    version: int
+    created_at: datetime
+    author: str | None
+    author_type: AuthorType
+    accepted_by: str | None
+    suggestion_ids: list[str]
+    changes: list[AppliedChangeOut]
+
+    @classmethod
+    def of(cls, e: HistoryEntry) -> "HistoryEntryOut":
+        return cls.model_validate(e, from_attributes=True)
+
+
+class HistoryOut(BaseModel):
+    document_id: str
+    versions: list[HistoryEntryOut]

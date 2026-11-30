@@ -22,6 +22,20 @@ def find_all(text: str, sub: str) -> list[int]:
     return positions
 
 
+def find_all_overlapping(text: str, sub: str) -> list[int]:
+    """Includes searching for overlapping matches.
+
+    Used for 'context': a context that occurs twice must be ambigiuous even when
+    the two occurrences share text.
+    """
+    positions = []
+    start = text.find(sub)
+    while start != -1:
+        positions.append(start)
+        start = text.find(sub, start + 1)
+    return positions
+
+
 def occurrence_in(positions: list[int], start: int) -> int | None:
     """Which occurrence (1-based) begins at `start`, given find_all's positions."""
     i = bisect_left(positions, start)
