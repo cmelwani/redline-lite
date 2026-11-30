@@ -135,7 +135,7 @@ details summary { cursor: pointer; }
 
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { docs: [], doc: null, etag: null, pending: [], outdated: [], hits: [], selection: null, choicesFor: null };
+const state = { docs: [], doc: null, etag: null, pending: [], outdated: [], hits: [], selection: null, viewStart: 0 };
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const cpLen = (s) => Array.from(s).length;  // the server counts Unicode code points, JS counts UTF-16 units
 const me = () => $('me').value.trim() || 'anonymous';
@@ -195,6 +195,7 @@ async function openDoc(id, keepHits = false) {
     api('GET', `/documents/${id}`), api('GET', `/documents/${id}/suggestions`),
     api('GET', `/documents/${id}/suggestions?status=outdated`), api('GET', `/documents/${id}/history`),
   ]);
+  if (id !== state.doc?.id) state.viewStart = 0;  // after an edit, stay where you were
   Object.assign(state, { doc, etag, pending, outdated, selection: null });
   if (!keepHits) state.hits = [];
   $('side').hidden = false;
@@ -213,20 +214,30 @@ $('create').onclick = () => run(async () => {
 
 // ---------- Rendering the document with redlines and search hits ----------
 
+// Rendering a 10 MB document into the page freezes the browser, so long documents show
+// a window of it. Search jumps the window to a hit; every API action still covers it all.
+const MAX_VIEW = 200_000;
+
 function renderDoc() {
   const { doc } = state;
-  const chars = Array.from(doc.text);  // index by code point, like the server
-  const slice = (a, b) => chars.slice(a, b).join('');
+  // Offsets are code points, like the server. Only build the (slow, large) code-point array
+  // when the text has characters outside the BMP; otherwise JS indexes already match.
+  const chars = /[\uD800-\uDFFF]/.test(doc.text) ? Array.from(doc.text) : null;
+  const total = chars ? chars.length : doc.text.length;
+  const slice = (a, b) => (chars ? chars.slice(a, b).join('') : doc.text.slice(a, b));
+  const from = Math.max(0, Math.min(state.viewStart, total - MAX_VIEW));
+  const to = Math.min(total, from + MAX_VIEW);
+  const inView = (x) => x.start >= from && x.end <= to;
 
   // Pending suggestions become redlines; skip any that overlap one already drawn.
   const spans = state.pending.flatMap((s) => s.spans.map((sp) => ({ ...sp, s })))
-    .sort((a, b) => a.start - b.start || a.end - b.end);
+    .filter(inView).sort((a, b) => a.start - b.start || a.end - b.end);
   const marks = [];
   for (const sp of spans) if (!marks.length || sp.start >= marks[marks.length - 1].end) marks.push(sp);
   // Hits are positions in one version; after an edit they no longer line up.
-  const hits = state.hits.filter((h) => h.document_id === doc.id && h.version === doc.version);
+  const hits = state.hits.filter((h) => h.document_id === doc.id && h.version === doc.version && inView(h));
 
-  let html = '', pos = 0;
+  let html = '', pos = from;
   const plain = (a, b) => {  // original text, tagged with its offset so selections map back
     let out = '', p = a;
     for (const h of hits) {
@@ -246,13 +257,24 @@ function renderDoc() {
       + (m.s.replacement ? `<ins>${esc(m.s.replacement)}</ins>` : '') + '</span>';
     pos = m.end;
   }
-  html += plain(pos, chars.length);
+  html += plain(pos, to);
 
+  const windowed = total > MAX_VIEW;
+  const nav = windowed ? `<div class="row muted" style="margin: 0 0 12px">
+      <span>Large document: showing characters ${from.toLocaleString()}–${to.toLocaleString()}
+        of ${total.toLocaleString()}. Search to jump to text.</span>
+      <button data-view="${from - MAX_VIEW}" ${from === 0 ? 'disabled' : ''}>Earlier</button>
+      <button data-view="${to}" ${to === total ? 'disabled' : ''}>Later</button></div>` : '';
   $('doc').innerHTML = `<div class="panel">
     <div id="doc-title"><h2>${esc(doc.title)}</h2>
       <span class="muted">v${doc.version} · ${state.pending.length} pending</span></div>
-    <div id="doc-text">${html}</div></div>`;
+    ${nav}<div id="doc-text">${html}</div></div>`;
   $('doc-text').onmouseup = captureSelection;
+  $('doc').querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => {
+    state.viewStart = Math.max(0, Number(b.dataset.view));
+    renderDoc();
+    $('doc').scrollTop = 0;
+  }));
 }
 
 // ---------- Selection → AI scope (code-point offsets) ----------
@@ -305,6 +327,11 @@ async function search() {
 
 async function useHit(hit) {  // search → edit: a hit is a ready-made change target
   if (hit.document_id !== state.doc.id) await openDoc(hit.document_id, true);
+  if (hit.start < state.viewStart || hit.end > state.viewStart + MAX_VIEW) {  // bring it into view
+    state.viewStart = Math.max(0, hit.start - 2_000);
+    renderDoc();
+  }
+  $('doc-text').querySelector(`span[data-o="${hit.start}"]`)?.scrollIntoView({ block: 'center' });
   $('find').value = hit.matched_text;
   $('occurrence').value = hit.occurrence ?? '';
   $('replace').focus();

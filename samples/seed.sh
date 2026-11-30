@@ -4,6 +4,7 @@
 # The store is in memory, so run this after every server restart.
 #   ./samples/seed.sh                                  # server at http://localhost:8000
 #   BASE_URL=http://localhost:9000 ./samples/seed.sh   # somewhere else
+#   LARGE=1 ./samples/seed.sh                          # also add one ~10 MB document
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8000}"
@@ -54,6 +55,29 @@ print(json.dumps({"text": open(sys.argv[1], encoding="utf-8").read(),
 d = json.loads(sys.argv[1])
 print("%-7s  %-34s  %7d" % (d["id"], d["title"][:34], len(d["text"])))' "$body"
 done
+
+# ---------- Optional: one ~10 MB document, to try the API at the brief's scale ----------
+
+if [[ "${LARGE:-0}" == 1 ]]; then
+  body_file=$(mktemp)
+  trap 'rm -f "$body_file"' EXIT
+  # The ten samples repeated under numbered PART headings until the text passes 10 MB.
+  python3 - "$CONTRACTS" > "$body_file" <<'PY'
+import json, pathlib, sys
+samples = [p.read_text(encoding="utf-8") for p in sorted(pathlib.Path(sys.argv[1]).glob("*.txt"))]
+parts, size, n = [], 0, 0
+while size < 10_000_000:
+    text = f"PART {n + 1}\n\n{samples[n % len(samples)]}\n\n"
+    parts.append(text)
+    size += len(text)
+    n += 1
+print(json.dumps({"title": "Large Agreement (10 MB)", "author": "seed", "text": "".join(parts)}))
+PY
+  response=$(curl -sS -X POST "$BASE_URL/documents" -H 'Content-Type: application/json' \
+    --data-binary "@$body_file" -o /dev/null -w '%{http_code} %{time_total}')
+  [[ "${response%% *}" == 201 ]] || die "POST /documents (large) returned HTTP ${response%% *}"
+  printf '\nLarge Agreement (10 MB): created and indexed in %.2fs\n' "${response#* }"
+fi
 
 cat <<EOF
 
